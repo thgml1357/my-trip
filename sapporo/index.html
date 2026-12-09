@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
@@ -129,6 +129,68 @@ td,th{border-bottom-color:var(--line)}
 .big .bbar button{border:0;background:var(--soft);color:var(--ink)}
 .big .bbar .pri{background:var(--brand);color:var(--on-brand)}
 .docv .db button{border:0;background:var(--soft)}
+
+/* 글자 크기·여백 조정, 날짜 버튼 */
+:root{--tab-h:68px}
+body{font-size:16px}
+.top .in{height:54px}
+.top b{font-size:19px}
+.top span{font-size:13px}
+nav.tabs button{font-size:12.5px;gap:5px;padding:10px 0 6px}
+nav.tabs svg{width:24px;height:24px}
+h2{font-size:20px;margin:24px 0 10px}
+.steps li,.card li{font-size:16px}
+table{font-size:15px}
+.note{font-size:15px}
+.qtile .ic{width:52px;height:52px}
+.qtile svg{width:25px;height:25px}
+.qtile .lb{font-size:13px}
+.dayh{font-size:20px}
+.act.mapall{height:34px;font-size:13px;padding:0 12px}
+.sched .r{grid-template-columns:58px 1fr;gap:8px;padding:13px 0 13px 4px}
+.sched .r.hasra{grid-template-columns:58px 1fr auto}
+.sched .tm{font-size:14px}
+.sched .r.key{padding-left:16px;padding-right:12px}
+.sched .tx{font-size:17px}
+.sched .tx small{font-size:14px}
+.sched .r.mv .tx{font-size:15px}
+.sched .r>.stp{grid-column:1/-1}
+.stp li{font-size:15px;padding-left:34px;margin:8px 0}
+.stp li::before{width:24px;height:24px;font-size:13px}
+.act{height:40px;font-size:15px;padding:0 16px}
+.sched .ra .act{height:38px}
+.bbtn{font-size:17px;min-height:54px}
+.bbtn small{font-size:13px}
+.pbox h3{font-size:20px}
+.pd{font-size:16px}
+.pt{font-size:14px}
+.pko2{font-size:15px}
+.pcard b{font-size:19px}
+.pcard span{font-size:13px}
+.pcard i{font-size:11px}
+.fh{font-size:15px}
+.fr{font-size:17px}
+.fr b{font-size:22px}
+.fs{font-size:14px}
+.hrow,.hrow b{font-size:16px}
+.addr .aj{font-size:21px}
+.addr .an{font-size:18px}
+.tel{font-size:16px}
+.tel b{font-size:18px}
+.check label{font-size:16px}
+.help{font-size:15px}
+.help .t{font-size:15px}
+.kw b{font-size:17px}
+.kw span{font-size:13px}
+.day.off{display:none}
+#tab-home{padding-bottom:76px}
+.daybar{position:fixed;left:0;right:0;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));z-index:9;display:none;gap:8px;overflow-x:auto;padding:8px 14px;background:var(--card);box-shadow:0 -2px 12px rgba(24,40,72,.07)}
+body[data-tab="home"] .daybar{display:flex}
+.daybar button{flex:none;min-width:96px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);padding:6px 12px;font:inherit;text-align:center;cursor:pointer}
+.daybar b{display:block;font-size:14px}
+.daybar span{display:block;font-size:12px;color:var(--sub)}
+.daybar button[aria-selected="true"]{background:var(--brand);color:var(--on-brand)}
+.daybar button[aria-selected="true"] span{color:var(--on-brand);opacity:.85}
 </style>
 </head>
 <body>
@@ -299,7 +361,7 @@ td,th{border-bottom-color:var(--line)}
 <script>
 window.DOCS_NS='sapporo';
 window.TRIP={
-  trip:'sapporo', tabKey:'sapporo-tab', chkKey:'sapporo-chk-v1', flat:true, planHomeOpen:true, accOpen:{}, accSkip:{},
+  trip:'sapporo', dayTabs:true, tripStart:'2026-12-24', tabKey:'sapporo-tab', chkKey:'sapporo-chk-v1', flat:true, planHomeOpen:true, accOpen:{}, accSkip:{},
   plan:[
    ['Day 1 · 12/24 (목)',[
     ['11:30','청주공항 도착 · 체크인','','',[['pop','flight','항공 정보']],['**항공권에 적힌 터미널**로 가요','**에어로케이 카운터**에서 체크인하고 짐을 부쳐요 (여권, 5명 같이)','보안검색을 받고 **출국심사**를 해요','탑승 게이트로 가요']],
