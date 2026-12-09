@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>우리 여행</title>
 <script>
-try{ if(!/[?&]home\b/.test(location.search)){ var t=localStorage.getItem('trip-last'); if(t==='japan'||t==='taiwan') location.replace(t+'/'); } }catch(e){}
+try{ if(!/[?&]home\b/.test(location.search)){ var t=localStorage.getItem('trip-last'); if(t==='japan'||t==='taiwan'||t==='sapporo') location.replace(t+'/'); } }catch(e){}
 </script>
 <style>
 :root{--bg:#fff;--ink:#111114;--sub:#6e6e76;--line:#e9e9ec;--soft:#f4f4f6;--accent:#c8102e;--green:#16803f;--brand:#2a7de1;--on-brand:#fff}
@@ -45,9 +45,15 @@ a.trip .go{float:right;font-size:20px;line-height:1}
   <h1>우리 여행</h1>
   <p class="lead">가는 곳을 눌러 주세요. 한 번 열어 두면 인터넷 없이도 열립니다.</p>
 
+  <a class="trip" href="sapporo/" id="sp">
+    <span class="row"><b>일본 · 삿포로</b><span class="chip" id="spchip">출발 전</span></span>
+    <span class="city">겨울 가족 여행 · 3박 4일</span>
+    <span class="meta">2026년 12월 24일 – 27일 <span class="go">›</span></span>
+  </a>
+
   <a class="trip" href="japan/" id="jp">
-    <span class="row"><b>일본</b><span class="chip plan" id="jpchip">계획 중</span></span>
-    <span class="city">교토 · 벚꽃 여행</span>
+    <span class="row"><b>일본 · 교토</b><span class="chip plan" id="jpchip">계획 중</span></span>
+    <span class="city">벚꽃 여행</span>
     <span class="meta">2027년 3월 29일 – 4월 2일 <span class="go">›</span></span>
   </a>
 
@@ -60,12 +66,18 @@ a.trip .go{float:right;font-size:20px;line-height:1}
   <p class="offstat" id="offstat"></p>
 </main>
 <script>
-[].forEach.call(document.querySelectorAll('a.trip'),function(a){a.addEventListener('click',function(){try{localStorage.setItem('trip-last',a.id==='jp'?'japan':'taiwan')}catch(e){}})});
+[].forEach.call(document.querySelectorAll('a.trip'),function(a){a.addEventListener('click',function(){try{localStorage.setItem('trip-last',{sp:'sapporo',jp:'japan',tw:'taiwan'}[a.id])}catch(e){}})});
 (function(){
   var n=new Date(), d=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate(), c=document.getElementById('twchip');
   if(d<20261107) c.textContent='출발 전';
   else if(d<=20261110){c.textContent='여행 중';c.className='chip live';}
   else c.textContent='다녀옴';
+  /* 삿포로: 출발까지 남은 날 */
+  var sc=document.getElementById('spchip'), start=new Date(2026,11,24), today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var left=Math.round((start-today)/86400000);
+  if(d>20261227) sc.textContent='다녀옴';
+  else if(d>=20261224){sc.textContent='여행 중';sc.className='chip live';}
+  else sc.textContent='D-'+left;
 })();
 if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
   var os=document.getElementById('offstat');

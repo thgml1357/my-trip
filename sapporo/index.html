@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="삿포로">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<title>삿포로 여행 가이드</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+:root{--brand:#2a7de1;--brand-soft:#e7f1fd;--on-brand:#fff;--sun:#f0b400;--sun-soft:#fff6d6;--sun-ink:#8a6200;--pink:#d94a78;--pink-soft:#fdebf1}
+@media (prefers-color-scheme: dark){:root{--brand:#6ab0ff;--brand-soft:#12233a;--on-brand:#07203f;--sun:#ffd24a;--sun-soft:#2b2410;--sun-ink:#ffd24a;--pink:#ff8fb0;--pink-soft:#2e1620}}
+body{font-size:18px}
+h2{font-size:28px;border-left:6px solid var(--brand);padding-left:12px}
+.top .in{height:58px}
+.top span{font-size:14px}
+nav.tabs .in{grid-template-columns:repeat(4,1fr)}
+nav.tabs button{font-size:14px;gap:4px;letter-spacing:0}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs button[aria-selected="true"]{color:var(--brand)}
+.big-btns{display:grid;gap:10px;margin:20px 0 6px}
+.bbtn{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:12px 18px;font:inherit;font-size:20px;font-weight:800;text-align:left;border:2px solid var(--ink);border-radius:16px;background:none;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bbtn:active{filter:brightness(.96)}
+.bbtn svg{width:30px;height:30px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bbtn small{display:block;font-size:14px;font-weight:500;color:var(--sub);letter-spacing:0}
+.bbtn .go{margin-left:auto;font-size:24px;font-weight:400}
+.sched .r{grid-template-columns:62px 1fr;gap:8px;padding:13px 0 13px 10px}
+.sched .r.hasra{grid-template-columns:62px 1fr auto}
+.sched .tm{font-size:15px;color:var(--brand)}
+.sched .r.key{background:var(--brand-soft);border-left-color:var(--brand)}
+.sched .r.key .tm{color:var(--brand)}
+.sched .tx{font-size:19px;line-height:1.5}
+.sched .tx small{font-size:16px;margin-top:3px}
+.sched .r.mv .tx{font-size:16px}
+.sched .r.mv .tx::before{display:none}
+.act{height:44px;font-size:16px;padding:0 18px;border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.sched .ra .act{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.place{padding:20px 0}
+.pzh{font-size:24px}
+.pko{font-size:16px;color:var(--brand)}
+.place .pdesc{font-size:17px}
+.place .ptip{font-size:16px}
+.ptop{cursor:auto;align-items:flex-start}
+.ptop .pmap{width:auto;height:auto;padding:10px 16px;border-radius:999px;display:inline-block;font-size:15px;font-weight:700;border:1.5px solid var(--brand);color:var(--brand);background:var(--brand-soft)}
+.check label{font-size:18px;padding:12px 0}
+.check input{width:26px;height:26px;accent-color:var(--brand)}
+.steps li,.card li{font-size:18px}
+table{font-size:16px}
+th{color:var(--brand)}
+.note{font-size:17px}
+.mylist b{font-size:18px}
+.mylist small{font-size:14px}
+.mylist i{color:var(--brand)}
+.kw b{font-size:19px}
+.kw span{font-size:15px}
+.pbox .pri{background:var(--brand);color:var(--on-brand)}
+.tel{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px;border-top:1px solid var(--line);text-decoration:none;color:inherit;font-size:18px}
+.tel b{font-family:var(--mono);font-size:20px;white-space:nowrap;color:var(--accent)}
+.fl{margin:6px 0 14px}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:19px}
+.fr b{font-size:26px;letter-spacing:0;color:var(--brand)}
+.fs{font-size:15px;color:var(--sub);margin:8px 0 0}
+.help{background:var(--soft);border-radius:12px;padding:12px 15px;margin:12px 0;font-size:16px}
+.help .t{display:block;font-size:17px;margin-bottom:2px}
+.fine{margin-top:36px;padding-top:14px;border-top:1px solid var(--line)}
+.fine h3{font-size:14px;color:var(--sub);margin:0 0 6px}
+.fine ul{padding-left:18px}
+.fine li{font-size:13px;color:var(--sub);margin:4px 0;line-height:1.5}
+.fine a{color:var(--brand)}
+:root{--orange:#e0792a;--orange-soft:#fdeee0}
+@media (prefers-color-scheme: dark){:root{--orange:#ffa75a;--orange-soft:#33200f}}
+body{overflow-x:hidden}
+.sched .tx{min-width:0;overflow-wrap:anywhere}
+.sched .r>.stp{grid-column:2/-1}
+.stp{list-style:none;counter-reset:s;margin:6px 0 0;padding:0;min-width:0}
+.stp li{counter-increment:s;position:relative;padding-left:36px;margin:9px 0;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.stp li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:800;font-size:14px;display:grid;place-items:center}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pd{font-size:18px;margin:8px 0}
+.pt{font-size:16px;color:var(--sub);margin:8px 0 12px}
+
+.top b{font-size:21px;color:var(--ink)}
+.top .back{color:var(--ink)}
+.bbtn svg,.bbtn .go{color:var(--brand)}
+.bbtn.red{border-color:var(--accent);color:var(--accent)}
+.bbtn.red svg,.bbtn.red .go{color:var(--accent)}
+.dayh{font-size:21px;border-left:6px solid var(--brand);background:var(--soft)}
+.mylist{border-color:var(--line);background:var(--soft)}
+.docslot{border-color:var(--line);background:var(--soft)}
+.pbox h3{color:var(--ink)}
+.fh{font-size:18px;font-weight:800;margin:0 0 4px;background:var(--soft);padding:8px 12px;border-radius:10px;border-left:5px solid var(--brand)}
+.pcard{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--soft);border-radius:16px;padding:14px 12px 12px;min-height:104px;-webkit-tap-highlight-color:transparent}
+.pcard:active{filter:brightness(.96)}
+.pcard i{display:inline-block;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--bg);margin-bottom:6px}
+.pcard b{display:block;font-size:21px;line-height:1.3;letter-spacing:0;word-break:normal}
+.pcard span{display:block;font-size:14px;color:var(--sub);margin-top:2px;line-height:1.4}
+.pko2{margin:0 0 8px;color:var(--sub);font-weight:700;font-size:17px}
+.addr{border:2px solid var(--ink);border-radius:14px;padding:16px;margin:10px 0;text-align:center}
+.addr .aj{font-size:24px;font-weight:800;line-height:1.5;letter-spacing:0;word-break:normal}
+.addr .an{font-size:20px;font-weight:700;margin-top:4px}
+.addr .ae{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5;word-break:normal}
+.hrow{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:18px}
+.hrow b{font-size:18px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <div><a class="back" href="../?home" aria-label="여행 목록">‹</a><b>삿포로 여행</b><span>12/24(목) – 12/27(일)</span></div>
+</div></header>
+
+<main class="wrap">
+<div class="pane" id="tab-home" role="tabpanel">
+  <div class="big-btns">
+    <button class="bbtn" type="button" data-pop="flight"><svg viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 9 .5L17 6.5a2 2 0 0 1 3 3L16 13l.5 9-1.5 1.5-2.5-7.5-3 3 .5 2.5-1.5 1.5-1.5-4L4 20.5 5.5 19"/></svg><span>항공 정보<small>가는 편 · 오는 편 시간</small></span><span class="go">›</span></button>
+    <button class="bbtn" type="button" data-pop="hotel"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg><span>숙소 정보<small>주소 · 체크인 · 택시 기사님께 보여 주기</small></span><span class="go">›</span></button>
+    <button class="bbtn" type="button" data-doc-open="vjw" data-else-pop="entry"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span>입국심사 QR<small>신청하고 QR 사진을 넣어 두세요</small></span><span class="go">›</span></button>
+    <button class="bbtn red" type="button" data-pop="sos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.4v.2"/></svg><span>비상 연락처<small>경찰 · 구급 · 영사콜센터</small></span><span class="go">›</span></button>
+  </div>
+  <section id="plan"><h2>일정</h2><div id="plan-body"></div></section>
+</div><div class="pane" id="tab-places" role="tabpanel">
+<section id="spots"><h2>일정에 나오는 곳</h2><p class="more" style="margin-top:0">카드를 누르면 자세한 설명이 나와요.</p><div class="pgrid"><button class="pcard" type="button" data-pop="place-1"><i>1일차</i><b>大通公園</b><span>오도리 공원</span></button><button class="pcard" type="button" data-pop="place-2"><i>1일차</i><b>ミュンヘン・クリスマス市</b><span>크리스마스 시장</span></button><button class="pcard" type="button" data-pop="place-3"><i>1일차</i><b>ホワイトイルミネーション</b><span>화이트 일루미네이션</span></button><button class="pcard" type="button" data-pop="place-4"><i>2일차</i><b>北海道庁旧本庁舎</b><span>홋카이도 구 본청사 (붉은 벽돌 청사)</span></button><button class="pcard" type="button" data-pop="place-5"><i>2일차</i><b>札幌市時計台</b><span>삿포로 시계탑</span></button><button class="pcard" type="button" data-pop="place-6"><i>2일차</i><b>さっぽろテレビ塔</b><span>삿포로 TV탑</span></button><button class="pcard" type="button" data-pop="place-7"><i>2일차</i><b>二条市場</b><span>니조 시장</span></button><button class="pcard" type="button" data-pop="place-8"><i>2일차</i><b>狸小路商店街</b><span>타누키코지 상점가</span></button><button class="pcard" type="button" data-pop="place-9"><i>3일차</i><b>小樽運河</b><span>오타루 운하</span></button><button class="pcard" type="button" data-pop="place-10"><i>3일차</i><b>堺町通り</b><span>사카이마치 거리</span></button><button class="pcard" type="button" data-pop="place-11"><i>3일차</i><b>小樽オルゴール堂</b><span>오타루 오르골당</span></button><button class="pcard" type="button" data-pop="place-12"><i>3일차</i><b>ルタオ本店</b><span>르타오 본점 (디저트)</span></button><button class="pcard" type="button" data-pop="place-13"><i>선택</i><b>藻岩山</b><span>모이와산 야경</span></button><button class="pcard" type="button" data-pop="place-14"><i>선택</i><b>サッポロビール博物館</b><span>삿포로 맥주 박물관</span></button></div></section>
+<section id="food"><h2>음식점 · 카페</h2><p class="more" style="margin-top:0">5명이 같이 앉을 수 있는지 먼저 확인하세요. 크리스마스 때는 예약하면 편해요.</p><div class="pgrid"><button class="pcard" type="button" data-pop="place-15"><i>라멘</i><b>元祖さっぽろラーメン横丁</b><span>스스키노 라멘 골목</span></button><button class="pcard" type="button" data-pop="place-16"><i>고기</i><b>ジンギスカン だるま</b><span>징기스칸 (양고기 구이) · 다루마</span></button><button class="pcard" type="button" data-pop="place-17"><i>카레</i><b>スープカレー</b><span>수프카레</span></button><button class="pcard" type="button" data-pop="place-18"><i>스시</i><b>札幌 寿司</b><span>스시</span></button><button class="pcard" type="button" data-pop="place-19"><i>디저트</i><b>六花亭 札幌本店</b><span>롯카테이 (디저트 · 카페)</span></button><button class="pcard" type="button" data-pop="place-20"><i>디저트</i><b>北菓楼 札幌本店</b><span>키타카로 (슈크림 · 기념품)</span></button><button class="pcard" type="button" data-pop="place-21"><i>해산물</i><b>二条市場 海鮮丼</b><span>해산물 덮밥 (니조 시장)</span></button></div>
+<p class="more">영업시간과 휴무는 '지도 보기'에서 확인하세요.</p></section>
+<section id="kw"><h2>주변 찾기</h2><div id="kw-body"></div></section>
+<template id="pop-place-1"><h3>大通公園</h3><p class="pko2">오도리 공원</p><p class="pd">삿포로 한가운데 길게 이어진 공원이에요. 겨울에는 일루미네이션과 크리스마스 시장이 열려요.</p><p class="pt">눈길이라 미끄러워요. 천천히 걸으세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-2"><h3>ミュンヘン・クリスマス市</h3><p class="pko2">크리스마스 시장</p><p class="pd">독일식 크리스마스 시장이에요. 소시지, 따뜻한 와인(글뤼바인), 장식품 가게가 있어요. 2026년은 12/25까지예요.</p><p class="pt">운영 시간은 보통 11:00~21:00예요. 가기 전 공식 사이트에서 확인하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%83%A5%E3%83%B3%E3%83%98%E3%83%B3%E3%83%BB%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E5%B8%82%20%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-3"><h3>ホワイトイルミネーション</h3><p class="pko2">화이트 일루미네이션</p><p class="pd">오도리 공원 일대를 빛으로 꾸며요. 오도리 회장은 2026년 11/20~12/25까지예요.</p><p class="pt">점등은 보통 16:30~22:00 사이예요. 공식 안내를 확인하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%82%A4%E3%83%AB%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%20%E5%A4%A7%E9%80%9A" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-4"><h3>北海道庁旧本庁舎</h3><p class="pko2">홋카이도 구 본청사 (붉은 벽돌 청사)</p><p class="pd">붉은 벽돌로 지은 옛 도청 건물이에요. 눈 덮인 모습이 예뻐요. 건물 안은 무료로 구경할 수 있어요.</p><p class="pt">개방 시간은 지도에서 확인하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-5"><h3>札幌市時計台</h3><p class="pko2">삿포로 시계탑</p><p class="pd">삿포로의 상징 건물이에요. 앞에서 사진을 찍고, 안은 작은 박물관이에요(입장료).</p><p class="pt">앞 사진만 찍고 가는 사람이 많아요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%99%82%E8%A8%88%E5%8F%B0" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-6"><h3>さっぽろテレビ塔</h3><p class="pko2">삿포로 TV탑</p><p class="pd">오도리 공원 동쪽 끝에 있는 탑이에요. 전망대에서 시내를 내려다볼 수 있어요(입장료).</p><p class="pt">해가 오후 4시 무렵 져서 저녁 야경도 좋아요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E3%83%86%E3%83%AC%E3%83%93%E5%A1%94" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-7"><h3>二条市場</h3><p class="pko2">니조 시장</p><p class="pd">해산물 시장이에요. 가리비, 게, 성게가 올라간 해산물 덮밥으로 점심을 먹어요.</p><p class="pt">점심 때 줄이 길어요. 5명이 같이 앉기 어려울 수 있어요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-8"><h3>狸小路商店街</h3><p class="pko2">타누키코지 상점가</p><p class="pd">지붕이 있는 긴 상점가예요. 숙소가 서쪽 끝 근처라서 걸어서 돌아오기 좋아요. 눈을 안 맞고 쇼핑할 수 있어요.</p><p class="pt">약국, 드럭스토어, 기념품 가게가 많아요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E7%8B%B8%E5%B0%8F%E8%B7%AF%E5%95%86%E5%BA%97%E8%A1%97%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-9"><h3>小樽運河</h3><p class="pko2">오타루 운하</p><p class="pd">오래된 창고가 늘어선 운하예요. 겨울에는 눈 덮인 풍경이 운치 있어요. 삿포로에서 JR로 약 32분이에요.</p><p class="pt">오타루역에서 걸어서 약 10분이에요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-10"><h3>堺町通り</h3><p class="pko2">사카이마치 거리</p><p class="pd">유리공예, 오르골, 디저트 가게가 이어진 거리예요. 르타오(LeTAO) 본점도 이 근처예요.</p><p class="pt">추우면 가게에 들어가 쉬면서 구경하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%20%E5%B0%8F%E6%A8%BD" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-11"><h3>小樽オルゴール堂</h3><p class="pko2">오타루 오르골당</p><p class="pd">오르골이 가득한 가게예요. 소리를 들어 보며 구경할 수 있어요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E3%82%AA%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%AB%E5%A0%82" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-12"><h3>ルタオ本店</h3><p class="pko2">르타오 본점 (디저트)</p><p class="pd">치즈케이크로 유명한 디저트 가게예요. 소프트아이스크림도 인기예요.</p><p class="pt">줄이 길 수 있어요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%BF%E3%82%AA%E6%9C%AC%E5%BA%97%20%E5%B0%8F%E6%A8%BD" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-13"><h3>藻岩山</h3><p class="pko2">모이와산 야경</p><p class="pd">로프웨이로 올라가 삿포로 야경을 보는 곳이에요. 시간이 남는 저녁에 가요.</p><p class="pt">눈과 바람이 심하면 운행이 멈출 수 있어요. 운행 시간을 확인하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E8%97%BB%E5%B2%A9%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-14"><h3>サッポロビール博物館</h3><p class="pko2">삿포로 맥주 박물관</p><p class="pd">삿포로 맥주의 역사를 보여 주는 곳이에요. 옆 맥주원에서는 징기스칸을 먹을 수 있어요.</p><p class="pt">시내 중심에서 조금 떨어져 있어요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%83%E3%83%9D%E3%83%AD%E3%83%93%E3%83%BC%E3%83%AB%E5%8D%9A%E7%89%A9%E9%A4%A8" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-15"><h3>元祖さっぽろラーメン横丁</h3><p class="pko2">스스키노 라멘 골목</p><p class="pd">삿포로 미소 라멘으로 유명한 작은 라멘집 골목이에요.</p><p class="pt">5명이 같이 앉기 어려울 수 있어요. 두 곳으로 나눠 앉아도 좋아요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%85%83%E7%A5%96%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E6%A8%AA%E4%B8%81" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-16"><h3>ジンギスカン だるま</h3><p class="pko2">징기스칸 (양고기 구이) · 다루마</p><p class="pd">스스키노의 유명한 징기스칸 가게예요. 줄이 길어서 일찍 가거나 예약해요.</p><p class="pt">크리스마스 때는 더 붐벼요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%B3%E3%82%AE%E3%82%B9%E3%82%AB%E3%83%B3%20%E3%81%A0%E3%82%8B%E3%81%BE%20%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-17"><h3>スープカレー</h3><p class="pko2">수프카레</p><p class="pd">삿포로의 대표 음식이에요. 국물처럼 묽은 카레에 큰 채소와 닭고기가 들어가요. 매운 정도를 고를 수 있어요.</p><p class="pt">인기 가게는 줄이 길어요. 구글 지도에서 영업 시간을 확인하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC%20%E6%9C%AD%E5%B9%8C%20%E5%A4%A7%E9%80%9A" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-18"><h3>札幌 寿司</h3><p class="pko2">스시</p><p class="pd">홋카이도는 해산물이 좋아요. 회전초밥도 맛있어요. 오타루 일정에서도 먹을 수 있어요.</p><p class="pt">5명 같이 앉을 수 있는지 먼저 물어보세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%9B%9E%E8%BB%A2%E5%AF%BF%E5%8F%B8%20%E6%9C%AD%E5%B9%8C%20%E5%A4%A7%E9%80%9A" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-19"><h3>六花亭 札幌本店</h3><p class="pko2">롯카테이 (디저트 · 카페)</p><p class="pd">홋카이도 대표 과자 가게예요. 버터샌드, 초콜릿이 인기예요. 기념품으로 좋아요.</p><p class="pt">시간은 지도에서 확인하세요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E8%8A%B1%E4%BA%AD%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-20"><h3>北菓楼 札幌本店</h3><p class="pko2">키타카로 (슈크림 · 기념품)</p><p class="pd">슈크림과 바움쿠헨으로 유명한 가게예요. 기념품으로 인기예요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E8%8F%93%E6%A5%BC%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template><template id="pop-place-21"><h3>二条市場 海鮮丼</h3><p class="pko2">해산물 덮밥 (니조 시장)</p><p class="pd">신선한 가리비, 게, 연어알이 올라간 덮밥이에요. 2일차 점심에 가요.</p><p class="pt">아침 일찍이나 점심 시간이 지나면 덜 기다려요.</p><a class="bbtn" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%9D%A1%E5%B8%82%E5%A0%B4%20%E6%B5%B7%E9%AE%AE%E4%B8%BC" target="_blank" rel="noopener"><span>지도 보기</span><span class="go">↗</span></a></template>
+</div><div class="pane" id="tab-talk" role="tabpanel"><section id="talk">
+<h2>일본어 회화</h2>
+<p>문장을 누르면 <b>큰 글씨</b>로 보여주고, ▶를 누르면 <b>소리</b>가 나요.</p>
+<div class="row" style="display:flex;align-items:center;gap:10px;margin:14px 0 0"><div class="seg" role="group" aria-label="재생 속도"><button type="button" data-speed="normal" aria-pressed="true">보통</button><button type="button" data-speed="slow" aria-pressed="false">느리게</button></div><small style="color:var(--sub);font-size:14px">재생 속도</small></div>
+<p class="vstat" id="vstat">음성 확인 중…</p>
+<div class="tbar">
+  <input class="tsearch" id="tq" type="search" placeholder="검색: 화장실, 계산, 포장" autocomplete="off" enterkeyhint="search">
+  <div class="tchips" id="tchips"></div>
+</div>
+<p class="tempty" id="tempty"></p>
+<div class="help"><b class="t">소리가 안 날 때</b>
+<ul>
+<li>아이폰은 무음 스위치를 풀고 볼륨을 올려 보세요.</li>
+<li>갤럭시는 설정에서 <b>텍스트 음성 변환</b>을 검색 → Google 음성 서비스 → 설정 → <b>음성 데이터 설치</b>에서 <b>일본어</b>를 받아 주세요.</li>
+<li>그래도 안 되면 <b>구글 번역</b>에 문장을 붙여넣고 스피커 버튼을 누르세요.</li>
+</ul></div>
+<div id="talk-body"></div>
+</section></div><div class="pane" id="tab-guide" role="tabpanel">
+<section id="docs"><h2>내 서류 사진</h2>
+<p class="more" style="margin-top:0">QR이나 예약 확인서를 캡처해서 넣어 두면 인터넷이 없어도 크게 볼 수 있어요. 사진은 이 폰 안에만 저장돼요.</p>
+<div class="docs">
+  <div class="docslot" data-doc="vjw" data-label="입국심사 QR"></div>
+  <div class="docslot" data-doc="ticket" data-label="항공권 · 탑승권"></div>
+  <div class="docslot" data-doc="hotel" data-label="숙소 입실 안내 (에어비앤비)"></div>
+  <div class="docslot" data-doc="passport" data-label="여권 사진"></div>
+</div>
+</section>
+<section id="apply"><h2>입국심사 신청</h2>
+<p class="more" style="margin-top:0">출발 전에 미리 신청하고, QR 화면을 캡처해서 위의 <b>내 서류 사진</b>에 넣어 두세요. <b>5명 모두</b> 필요해요.</p>
+<a class="bbtn" href="https://vjw-lp.digital.go.jp/ko/" target="_blank" rel="noopener"><span>입국심사 신청하기<small>Visit Japan Web · 인터넷 필요</small></span><span class="go">↗</span></a>
+</section>
+<section id="check"><h2>출발 전 챙기기</h2>
+<div class="card"><ul class="check">
+<li><label><input type="checkbox"><span><b>여권</b> (남은 기간 6개월 이상이면 안전해요)</span></label></li>
+<li><label><input type="checkbox"><span><b>입국심사 QR</b> 5명 모두 만들기</span></label></li>
+<li><label><input type="checkbox"><span>에어비앤비 <b>입실 안내</b> 캡처해 두기 (도어락 번호)</span></label></li>
+<li><label><input type="checkbox"><span><b>방한복</b>: 두꺼운 패딩, 내복(히트텍), 장갑, 모자, 목도리</span></label></li>
+<li><label><input type="checkbox"><span><b>미끄럼 방지 신발</b> 또는 신발에 끼우는 아이젠</span></label></li>
+<li><label><input type="checkbox"><span><b>핫팩</b>과 립밤, 보습제 (건조해요)</span></label></li>
+<li><label><input type="checkbox"><span><b>엔화 현금</b>과 해외 결제 카드</span></label></li>
+<li><label><input type="checkbox"><span><b>eSIM</b> 또는 로밍 (구글 지도가 필요해요)</span></label></li>
+<li><label><input type="checkbox"><span><b>플러그 어댑터</b> (납작한 2핀)</span></label></li>
+<li><label><input type="checkbox"><span>상비약</span></label></li>
+<li><label><input type="checkbox"><span>에코백 · 쓰레기 봉투</span></label></li>
+<li><label><input type="checkbox"><span>보조배터리는 <b>기내 가방</b>에 넣기 (에어로케이 규정 확인)</span></label></li>
+<li><label><input type="checkbox"><span>구글 지도에서 <b>삿포로 오프라인 지도</b> 받기</span></label></li>
+</ul></div>
+</section>
+<section id="transit"><h2>삿포로 시내 이동</h2>
+<div class="card"><ul>
+  <li>숙소는 오도리 공원과 타누키코지 근처라 <b>대부분 걸어서</b> 갈 수 있어요.</li>
+  <li>눈길이 미끄러워요. <b>천천히, 보폭을 작게</b> 걸으세요.</li>
+  <li>5명은 택시 한 대에 못 타요. <b>2대로 나눠</b> 타세요.</li>
+  <li>일정의 <b>길찾기</b> 버튼을 누르면 구글 지도가 열려요.</li>
+  <li>삿포로역과 오도리 사이에는 <b>지하 보행로</b>가 이어져 있어 눈을 안 맞고 걸을 수 있어요.</li>
+  <li>지하철 노선: <b>난보쿠선, 도자이선, 도호선</b>이 오도리역에서 만나요.</li>
+</ul></div>
+</section>
+<section id="money"><h2>돈 · 결제</h2>
+<div class="card"><ul>
+  <li>카드가 되는 곳이 많지만 <b>현금만 받는 곳</b>도 있어요. 현금을 어느 정도 가지고 다니세요.</li>
+  <li>모자라면 <b>편의점 ATM</b>(세븐일레븐)에서 뽑아요.</li>
+  <li>카드로 결제할 때 <b>원화(KRW)가 아니라 엔(JPY)</b>으로 결제하세요.</li>
+  <li><b>팁은 주지 않아요.</b></li>
+</ul></div>
+</section>
+<section id="sos"><h2>비상 연락처</h2>
+<div class="card">
+<a class="tel" href="tel:110"><span>경찰</span><b>110</b></a>
+<a class="tel" href="tel:119"><span>구급 · 소방</span><b>119</b></a>
+<a class="tel" href="tel:+81-50-3816-2787"><span>일본 방문 외국인 핫라인 (24시간)</span><b>050-3816-2787</b></a>
+<a class="tel" href="tel:+82-2-3210-0404"><span>영사콜센터 (24시간)</span><b>+82-2-3210-0404</b></a>
+</div>
+<p class="fs">삿포로는 주삿포로 대한민국 총영사관 관할이에요. 번호는 외교부 해외안전여행(0404.go.kr)에서 확인하세요.</p>
+<p class="fs">카드를 잃어버리면 카드 앱에서 바로 정지하세요. 도난은 가까운 파출소(交番)에 알리세요.</p>
+</section>
+<section id="fine" class="fine"><h3>참고</h3>
+<ul>
+  <li>12월 삿포로는 하루 평균 영하 2도에서 영상 2도쯤이에요. 밤에는 더 추워요. 실내는 난방이 강해서 <b>겹쳐 입으면</b> 편해요.</li>
+  <li>해가 오후 4시 무렵 일찍 져요. 저녁 일정은 어두워진 뒤에 시작돼요.</li>
+  <li>눈과 얼음으로 미끄러워요. 도로 제설은 잘 되어 있어요.</li>
+  <li>크리스마스 시장과 일루미네이션(오도리 회장)은 2026년 11월 20일부터 12월 25일까지예요. 일정은 바뀔 수 있어요.</li>
+  <li>크리스마스 시기라 식당이 붐벼요. 5명이 같이 앉을 수 있는지 먼저 확인하세요.</li>
+  <li>에어비앤비 숙소는 <b>소음, 쓰레기 분리, 체크아웃 규칙</b>을 입실 안내대로 지켜 주세요.</li>
+  <li>2026년 11월부터 면세는 세금을 포함해 결제한 뒤 출국할 때 환급받아요. 쇼핑하는 날 여권을 챙기세요.</li>
+  <li>걸어 다니며 먹지 않아요. 쓰레기는 사 온 가게나 편의점에서 버려요.</li>
+  <li>화장실에 핸드드라이어가 없는 곳이 많아요. 손수건이 있으면 좋아요.</li>
+</ul></section>
+</div>
+<footer>
+  <p>2026년 12월 작성 · 요금, 시간, 행사 일정은 바뀔 수 있으니 출발 전에 다시 확인해 주세요.</p>
+  <p class="offstat" id="offstat"></p>
+</footer>
+</main>
+
+<nav class="tabs" role="tablist"><div class="in">
+<button role="tab" data-tab="home"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</button>
+<button role="tab" data-tab="places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장소</button>
+<button role="tab" data-tab="talk"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>회화</button>
+<button role="tab" data-tab="guide"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>준비</button>
+</div></nav>
+
+<div class="big" id="big" role="dialog" aria-label="크게 보기">
+  <div class="bx"><div class="bz" id="bz"></div><div class="bk" id="bk"></div><div class="br" id="br"></div></div>
+  <div class="bbar"><button class="pri" id="bplay" type="button">소리 듣기</button><button id="bclose" type="button">닫기</button></div>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true"><div class="pbox"><div id="pbody"></div><button class="pri" id="pclose" type="button">닫기</button></div></div>
+<template id="pop-flight"><h3>항공 정보</h3>
+<div class="fl"><p class="fh">가는 편 · 12/24 (목) · 에어로케이 RF356</p>
+<div class="fr"><span>청주 (CJJ) 출발</span><b>13:30</b></div>
+<div class="fr"><span>삿포로 신치토세 (CTS) 도착</span><b>16:00</b></div>
+<p class="fs">비행 약 2시간 30분 · 청주공항에 <b>11:30</b>까지 도착하세요 (출발 2시간 전)</p></div>
+<div class="fl"><p class="fh">오는 편 · 12/27 (일) · 에어로케이 RF351</p>
+<div class="fr"><span>삿포로 신치토세 (CTS) 출발</span><b>11:30</b></div>
+<div class="fr"><span>청주 (CJJ) 도착</span><b>14:45</b></div>
+<p class="fs">비행 약 3시간 15분 · 신치토세공항 <b>국제선 터미널 3층</b> 에어로케이 카운터에 <b>09:00</b>까지 도착하세요 (체크인은 출발 2시간 30분 전부터)</p></div>
+<p class="fs">한국과 일본은 시차가 없어요. 인원은 성인 5명이에요.</p>
+<div class="docs"><div class="docslot" data-doc="ticket" data-label="항공권 · 탑승권"></div></div></template>
+<template id="pop-hotel"><h3>숙소 정보</h3>
+<div class="addr"><div class="aj">〒060-0062 北海道札幌市中央区南2条西7丁目8</div><div class="an">モンドミオ南2条 802 (MDS802)</div><div class="ae">7-chome-8 Minami 2 Jonishi, Chuo Ward, Sapporo, Hokkaido 060-0062, Japan</div></div>
+<p class="fs" style="margin:0 0 10px">택시 기사님께 이 화면을 보여 주세요</p>
+<div class="hrow"><span>체크인</span><b>12/24 (목) 16:00</b></div>
+<div class="hrow"><span>체크아웃</span><b>12/27 (일) 11:00</b></div>
+<a class="bbtn" href="https://maps.google.com/?q=43.0575838,141.3475212" target="_blank" rel="noopener" style="margin-top:12px"><span>지도 열기<small>오도리 공원 · 타누키코지 근처</small></span><span class="go">↗</span></a>
+<div class="docs" style="margin-top:12px"><div class="docslot" data-doc="hotel" data-label="숙소 입실 안내 (에어비앤비)"></div></div></template>
+<template id="pop-entry"><h3>입국심사 준비</h3>
+<a class="bbtn" href="https://vjw-lp.digital.go.jp/ko/" target="_blank" rel="noopener"><span>신청하러 가기<small>Visit Japan Web</small></span><span class="go">↗</span></a>
+<p class="fs" style="font-size:16px;color:inherit;margin:14px 0 8px">신청이 끝나면 <b>QR 화면을 캡처</b>해서 아래에 넣어 두세요. 나중에 첫 화면의 <b>입국심사 QR</b> 버튼을 누르면 바로 크게 열려요.</p>
+<div class="docs"><div class="docslot" data-doc="vjw" data-label="입국심사 QR"></div></div>
+<p class="fs">사진은 이 폰 안에만 저장돼요.</p></template>
+<template id="pop-sos"><h3>비상 연락처</h3>
+<a class="tel" href="tel:110"><span>경찰</span><b>110</b></a>
+<a class="tel" href="tel:119"><span>구급 · 소방</span><b>119</b></a>
+<a class="tel" href="tel:+81-50-3816-2787"><span>일본 방문 외국인 핫라인 (24시간)</span><b>050-3816-2787</b></a>
+<a class="tel" href="tel:+82-2-3210-0404"><span>영사콜센터 (24시간)</span><b>+82-2-3210-0404</b></a>
+<p class="fs">삿포로는 주삿포로 대한민국 총영사관 관할이에요. 번호는 외교부 해외안전여행(0404.go.kr)에서 확인하세요.</p>
+<p class="fs">카드를 잃어버리면 카드 앱에서 바로 정지하세요. 도난은 가까운 파출소(交番)에 알리세요.</p></template><input type="file" id="docfile" accept="image/*" hidden>
+<div class="docv" id="docv" role="dialog" aria-modal="true" data-titles='{"vjw":"입국심사 QR","ticket":"항공권 · 탑승권","hotel":"숙소 입실 안내","passport":"여권 사진"}'>
+  <div class="dt" id="doct"></div>
+  <div class="di"><img id="docimg" alt=""></div>
+  <p class="dh">화면을 밝게 하고 QR을 스캐너에 대세요</p>
+  <div class="db"><button type="button" data-doc-change>바꾸기</button><button type="button" data-doc-del>지우기</button><button class="pri" type="button" data-doc-close>닫기</button></div>
+</div>
+<script>
+window.DOCS_NS='sapporo';
+window.TRIP={
+  trip:'sapporo', tabKey:'sapporo-tab', chkKey:'sapporo-chk-v1', flat:true, planHomeOpen:true, accOpen:{}, accSkip:{},
+  plan:[
+   ['Day 1 · 12/24 (목)',[
+    ['11:30','청주공항 도착 · 체크인','','',[['pop','flight','항공 정보']],['**항공권에 적힌 터미널**로 가요','**에어로케이 카운터**에서 체크인하고 짐을 부쳐요 (여권, 5명 같이)','보안검색을 받고 **출국심사**를 해요','탑승 게이트로 가요']],
+    ['13:30','청주 → 삿포로 출발 (RF356)','16:00 도착 · 비행 약 2시간 30분','k'],
+    ['16:00','신치토세공항 도착 · 입국','','',[['doc','vjw','entry','입국심사 QR']],['비행기에서 내려 **입국심사(Immigration)** 표지판을 따라가요','**여권**과 **QR**을 보여 줘요 (5명 각자)','**짐 찾기**: 전광판에서 RF356 수취대 번호를 확인해요','**세관(Customs)**을 지나요. 화면 안내에 따라 QR을 보여 줘요','출구로 나오면 도착로비예요']],
+    ['17:15','공항에서 준비하기','','',null,['**ATM**(7-Eleven)에서 엔화를 뽑아요','eSIM이나 로밍을 켜고 구글 지도가 되는지 확인해요','**장갑, 모자, 목도리**를 꺼내 입어요 (밖은 영하예요)']],
+    ['17:45','신치토세공항 → 삿포로역','JR 쾌속 에어포트 약 37분','m',[['route','新千歳空港駅','札幌駅']],['공항 안 **"JR" 표지판**을 따라가요 (국내선 터미널 지하 1층, 걸어서 약 10분)','발매기에서 **삿포로행 표 5장**을 사요 (1인 약 1,200엔대)','**쾌속 에어포트(快速エアポート)** 삿포로행을 타요','**삿포로역(札幌)**에서 내려요']],
+    ['18:45','삿포로역 → 숙소','택시 2대 · 약 10분','m',[['route','札幌駅','43.0575838,141.3475212'],['pop','hotel','숙소 정보']],['삿포로역 **택시 승강장**으로 가요','5명은 한 대에 못 타요. 택시 **2대**를 타요 (보통 4명까지)','기사님께 **숙소 정보** 화면을 보여 줘요','**눈길**이라 걷기보다 택시가 안전해요']],
+    ['19:15','숙소 입실 · 짐 풀기','체크인은 16시부터예요','',[['pop','hotel','숙소 정보']],['에어비앤비 **입실 안내**를 확인해요 (준비 탭 · 내 서류 사진)','도어락이나 키박스 번호로 **802호**에 들어가요','짐을 풀고 **옷을 따뜻하게** 입어요']],
+    ['19:45','오도리 공원 · 크리스마스 시장','숙소에서 걸어서 약 10~15분','k',[['map','大通公園 ミュンヘン・クリスマス市']],['숙소에서 **북쪽(오도리 공원)** 으로 걸어가요 (눈길 조심)','공원 길을 따라 **일루미네이션**을 보며 걸어요','**크리스마스 시장**에서 소시지와 따뜻한 와인(글뤼바인)으로 저녁을 먹어요 (21시까지)','**TV탑** 쪽 동쪽 끝까지 가서 사진을 찍어요']],
+    ['21:15','숙소로 돌아가기','걸어서 약 10~15분 · 밤길은 미끄러워요','m',[['route','大通公園 西1丁目','43.0575838,141.3475212']]]
+   ],['大通公園 札幌','ミュンヘン・クリスマス市 大通公園 札幌']],
+   ['Day 2 · 12/25 (금)',[
+    ['09:00','숙소 → 홋카이도 구 본청사','걸어서 약 20분 · 추우면 택시','m',[['route','43.0575838,141.3475212','北海道庁旧本庁舎']],['숙소에서 **북쪽**으로 걸어 **오도리 공원**을 건너요','계속 북쪽으로 걸어 **붉은 벽돌 건물**이 보이면 도착이에요']],
+    ['09:30','홋카이도 구 본청사','눈 덮인 붉은 벽돌 건물','',[['map','北海道庁旧本庁舎']],['건물 **앞 정원**에서 사진을 찍어요','**건물 안**을 구경해요 (무료, 시간은 지도 확인)']],
+    ['10:30','삿포로 시계탑','본청사에서 걸어서 약 10분','',[['map','札幌市時計台']],['시계탑 **앞에서 사진**을 찍어요','안은 작은 **박물관**이에요 (입장료)']],
+    ['11:15','삿포로 TV탑 · 오도리 공원','시계탑에서 걸어서 약 5분','',[['map','さっぽろテレビ塔']],['**TV탑 전망대**에 올라가 시내를 봐요 (입장료)','내려와 **오도리 공원**을 걸어요']],
+    ['12:15','점심 · 니조 시장','TV탑에서 걸어서 약 10분','',[['map','二条市場 札幌']],['시장 안 **해산물 덮밥** 가게에 줄을 서요','5명이 같이 앉기 어려우면 **두 곳으로 나눠** 앉아도 돼요','가리비, 게, 성게 등을 먹어요']],
+    ['13:45','크리스마스 시장 (마지막 날)','12/25가 마지막 날이에요','k',[['map','大通公園 ミュンヘン・クリスマス市']],['공원의 **크리스마스 시장**을 낮에 구경해요','따뜻한 **글뤼바인**과 간식을 먹어요']],
+    ['15:00','타누키코지 상점가 구경','숙소 쪽으로 걸어요','',[['map','狸小路商店街']],['상점가 **동쪽 끝**에서 시작해 **서쪽(숙소 쪽)** 으로 걸어요','**지붕이 있어서** 눈을 안 맞아요','약국, 드럭스토어, 기념품을 구경해요 (면세 쇼핑은 여권 지참)']],
+    ['16:30','숙소에서 쉬기','','',null],
+    ['18:00','저녁','징기스칸 또는 수프카레 (크리스마스라 예약하면 편해요)','',[['map','ジンギスカン だるま 札幌']]],
+    ['20:00','일루미네이션 마지막 밤','오도리 회장은 12/25까지예요','',[['map','大通公園 札幌']]],
+    ['21:00','숙소로 돌아가기','','m']
+   ],['北海道庁旧本庁舎','札幌市時計台','さっぽろテレビ塔','二条市場 札幌','狸小路商店街']],
+   ['Day 3 · 12/26 (토)',[
+    ['08:30','숙소 → 삿포로역','택시 2대 · 약 10분','m',[['route','43.0575838,141.3475212','札幌駅']]],
+    ['09:00','삿포로역 → 오타루역','JR 약 32분','m',[['route','札幌駅','小樽駅']],['**오타루 방면** 승강장으로 가요','발매기에서 **오타루행 표 5장**을 사요 (1인 약 750엔)','열차를 타요 (약 32분)','**오타루역(小樽)**에서 내려요']],
+    ['10:00','오타루 운하','역에서 걸어서 약 10분','k',[['map','小樽運河']],['오타루역에서 **운하 쪽**으로 곧장 걸어가요 (내리막이라 미끄러워요)','**운하 다리**에서 눈 덮인 풍경 사진을 찍어요','창고 거리를 걸어요']],
+    ['11:30','사카이마치 거리 · 오르골당','운하에서 걸어서 약 10분','',[['map','堺町通り 小樽']],['유리공예와 **오르골당**을 구경해요','**르타오(LeTAO) 본점**에서 치즈케이크나 소프트아이스크림을 먹어요']],
+    ['13:00','점심 · 스시','오타루는 스시가 유명해요','',[['map','小樽 寿司屋通り']],['스시 가게가 모인 거리로 가요','5명이 앉을 수 있는지 **먼저 물어봐요**']],
+    ['14:30','오타루 천천히 구경','추우면 가게에 들어가 쉬어요'],
+    ['16:00','오타루 → 삿포로','JR 약 32분','m',[['route','小樽駅','札幌駅']]],
+    ['17:00','삿포로역 주변 구경','역 안 쇼핑몰을 구경해요 (지하라 따뜻해요)'],
+    ['18:30','저녁 · 스스키노','라멘 골목 또는 징기스칸','',[['map','元祖さっぽろラーメン横丁']]],
+    ['21:00','숙소로 돌아가기','택시 2대','m',[['route','すすきの 札幌','43.0575838,141.3475212']]]
+   ],['小樽運河','堺町通り 小樽','小樽 寿司屋通り']],
+   ['Day 4 · 12/27 (일)',[
+    ['07:00','기상 · 짐 정리','','',null,['**방을 한 번 더 확인**해요 (여권, 충전기, 모자·장갑)','**쓰레기**를 에어비앤비 안내대로 정리해요','체크아웃은 11시지만 **일찍 나가요** (문 잠금은 입실 안내대로)']],
+    ['07:30','숙소 → 삿포로역','택시 2대 · 약 10분','m',[['route','43.0575838,141.3475212','札幌駅']]],
+    ['08:00','삿포로역 → 신치토세공항','JR 쾌속 에어포트 약 37분','m',[['route','札幌駅','新千歳空港駅']],['**신치토세공항행** 쾌속 에어포트 승강장으로 가요','표를 사서 열차를 타요 (약 37분)','**신치토세공항역**에서 내려 **국제선 터미널**로 걸어요 (약 10분)']],
+    ['09:00','공항 도착 · 체크인','에어로케이 카운터는 국제선 터미널 3층','',[['pop','flight','항공 정보']],['**국제선 터미널 3층** 에어로케이 카운터로 가요 (출발 2시간 30분 전인 09:00부터 열려요)','체크인하고 **짐을 부쳐요**','면세 쇼핑한 게 있으면 **짐을 부치기 전에** 세관 확인을 받아요']],
+    ['10:00','기념품 쇼핑 · 출국','','',null,['국제선 터미널 **쇼핑 거리**에서 기념품을 사요 (로이스 초콜릿, 시로이 코이비토 등)','**보안검색**과 **출국심사**를 받아요 (출발 1시간 전까지 끝내요)','남은 동전은 **공항에서 다 써요**']],
+    ['11:30','삿포로 → 청주 출발 (RF351)','14:45 도착 · 비행 약 3시간 15분','k'],
+    ['14:45','청주공항 도착','집으로']
+   ]]
+  ],
+  kw:[
+   ['필요할 때 주변 찾기',[
+    ['コンビニ','편의점'],['トイレ','화장실'],['薬局','약국'],['ドラッグストア','드럭스토어'],
+    ['ATM セブン銀行','7-Eleven ATM'],['コインロッカー','코인로커'],['カフェ','카페'],['お土産','기념품']
+   ]]
+  ]
+};
+window.TALK={
+  lang:'ja-JP', langName:'일본어', voice:['ja[-_]JP','^ja'],
+  hint:'한글(예: 화장실), 일본어, 로마자(예: toire) 모두 검색돼요.',
+  chips:{basic:'인사',seat:'입장·자리',order:'주문',ask:'요청·알레르기',pay:'계산',clerk:'점원이 하는 말',shop:'쇼핑·관광',taxi:'교통·길',help:'도움·아플 때',num:'숫자·가격'},
+  numIntro:'가격은 "숫자 + 円(엔)"으로 말합니다. 누르면 소리가 납니다',
+  price:['百五十円|hyaku gojū en|햐쿠 고쥬- 엔|150엔','千二百円|sen nihyaku en|센 니햐쿠 엔|1,200엔','三千円|sanzen en|산젠 엔|3,000엔'],
+  N:[['1','一','ichi','이치'],['2','二','ni','니'],['3','三','san','산'],['4','四','yon','욘'],['5','五','go','고'],['6','六','roku','로쿠'],['7','七','nana','나나'],['8','八','hachi','하치'],['9','九','kyū','큐-'],['10','十','jū','쥬-']],
+  D:[
+  ['basic','기본 인사','가장 먼저 외울 것',[
+   'こんにちは|konnichiwa|콘니치와|안녕하세요',
+   'ありがとうございます|arigatō gozaimasu|아리가토 고자이마스|감사합니다',
+   'すみません|sumimasen|스미마셍|실례합니다 · 죄송합니다 (점원을 부를 때도 씀)',
+   'ごめんなさい|gomen nasai|고멘나사이|미안해요',
+   'お願いします|onegai shimasu|오네가이시마스|부탁드려요',
+   '大丈夫です|daijōbu desu|다이조-부데스|괜찮아요 (필요 없어요)',
+   'はい|hai|하이|네',
+   'いいえ|iie|이-에|아니요',
+   '日本語が話せません|nihongo ga hanasemasen|니혼고가 하나세마셍|일본어를 못해요',
+   '英語は話せますか？|eigo wa hanasemasu ka|에-고와 하나세마스카|영어 되세요?',
+   'ゆっくり話してください|yukkuri hanashite kudasai|육쿠리 하나시테 쿠다사이|천천히 말해 주세요',
+   'もう一度お願いします|mō ichido onegai shimasu|모- 이치도 오네가이시마스|한 번 더 부탁해요',
+   'わかりません|wakarimasen|와카리마셍|모르겠어요'
+  ]],
+  ['seat','식당 · 입장과 자리','문 앞에서 점원과 처음 하는 말',[
+   '二人です|futari desu|후타리데스|두 명이에요',
+   '予約しています|yoyaku shite imasu|요야쿠 시테 이마스|예약했어요',
+   '何分くらい待ちますか？|nanpun kurai machimasu ka|난풍 쿠라이 마치마스카|몇 분쯤 기다려요?',
+   'メニューを見せてください|menyū o misete kudasai|메뉴- 오 미세테 쿠다사이|메뉴 보여 주세요',
+   '英語のメニューはありますか？|eigo no menyū wa arimasu ka|에-고노 메뉴-와 아리마스카|영어 메뉴 있나요?',
+   '禁煙席でお願いします|kin\'enseki de onegai shimasu|킹엔세키데 오네가이시마스|금연석으로 부탁해요',
+   'トイレはどこですか？|toire wa doko desu ka|토이레와 도코데스카|화장실 어디예요?'
+  ]],
+  ['order','식당 · 주문','메뉴를 가리키며 "이거" 한마디면 충분합니다',[
+   'これをください|kore o kudasai|코레오 쿠다사이|이거 주세요 (메뉴를 가리키며)',
+   'これとこれをください|kore to kore o kudasai|코레토 코레오 쿠다사이|이거랑 이거 주세요',
+   'おすすめは何ですか？|osusume wa nan desu ka|오스스메와 난데스카|추천 메뉴가 뭐예요?',
+   '同じものをください|onaji mono o kudasai|오나지 모노 오 쿠다사이|같은 걸로 주세요',
+   '水をください|mizu o kudasai|미즈오 쿠다사이|물 주세요',
+   'お箸をください|ohashi o kudasai|오하시 오 쿠다사이|젓가락 주세요',
+   '取り皿をください|torizara o kudasai|토리자라 오 쿠다사이|앞접시 주세요',
+   '辛いですか？|karai desu ka|카라이데스카|매워요?',
+   'ここで食べます|koko de tabemasu|코코데 타베마스|여기서 먹을게요 (매장 식사)',
+   '持ち帰りでお願いします|mochikaeri de onegai shimasu|모치카에리데 오네가이시마스|포장해 주세요',
+   'いただきます|itadakimasu|이타다키마스|잘 먹겠습니다',
+   'ごちそうさまでした|gochisōsama deshita|고치소-사마데시타|잘 먹었습니다 (나갈 때 인사)'
+  ]],
+  ['ask','요청 · 알레르기','',[
+   'アレルギーがあります|arerugī ga arimasu|아레루기-가 아리마스|알레르기가 있어요',
+   'これは何ですか？|kore wa nan desu ka|코레와 난데스카|이건 뭐예요?',
+   '〜を抜いてください|~ o nuite kudasai|~ 오 누이테 쿠다사이|~를 빼 주세요 (재료 이름을 넣어서)',
+   'これは食べられません|kore wa taberaremasen|코레와 타베라레마셍|이건 못 먹어요'
+  ]],
+  ['pay','계산','',[
+   'お会計をお願いします|okaikei o onegai shimasu|오카이케- 오 오네가이시마스|계산해 주세요',
+   'いくらですか？|ikura desu ka|이쿠라데스카|얼마예요?',
+   'カードは使えますか？|kādo wa tsukaemasu ka|카-도와 츠카에마스카|카드 되나요?',
+   '現金のみですか？|genkin nomi desu ka|겐킹 노미데스카|현금만 되나요?',
+   '免税できますか？|menzei dekimasu ka|멘제- 데키마스카|면세 되나요?',
+   '袋はいりません|fukuro wa irimasen|후쿠로와 이리마셍|봉투는 필요 없어요',
+   'レシートをください|reshīto o kudasai|레시-토 오 쿠다사이|영수증 주세요'
+  ]],
+  ['clerk','점원이 하는 말','알아들으면 편한 문장',[
+   'いらっしゃいませ|irasshaimase|이랏샤이마세|어서 오세요',
+   '何名様ですか？|nanmeisama desu ka|난메-사마데스카|몇 분이세요?',
+   'こちらへどうぞ|kochira e dōzo|코치라에 도-조|이쪽으로 오세요',
+   '少々お待ちください|shōshō omachi kudasai|쇼-쇼- 오마치 쿠다사이|잠시만 기다려 주세요',
+   '袋はご利用ですか？|fukuro wa goriyō desu ka|후쿠로와 고리요-데스카|봉투 필요하세요?',
+   '温めますか？|atatamemasu ka|아타타메마스카|데워 드릴까요? (편의점)',
+   'ポイントカードはお持ちですか？|pointo kādo wa omochi desu ka|포인토 카-도와 오모치데스카|포인트카드 있으세요?'
+  ]],
+  ['shop','쇼핑 · 관광','',[
+   'これはいくらですか？|kore wa ikura desu ka|코레와 이쿠라데스카|이건 얼마예요?',
+   '試着できますか？|shichaku dekimasu ka|시차쿠 데키마스카|입어 봐도 되나요?',
+   '写真を撮ってもいいですか？|shashin o totte mo ii desu ka|샤신오 톳테모 이-데스카|사진 찍어도 되나요?',
+   '入場料はいくらですか？|nyūjōryō wa ikura desu ka|뉴-죠-료-와 이쿠라데스카|입장료는 얼마예요?',
+   '何時まで開いていますか？|nanji made aite imasu ka|난지마데 아이테 이마스카|몇 시까지 해요?',
+   '荷物を預かってもらえますか？|nimotsu o azukatte moraemasu ka|니모츠오 아즈캇테 모라에마스카|짐 맡길 수 있나요? (숙소·가게)',
+   'ゴミ箱はどこですか？|gomibako wa doko desu ka|고미바코와 도코데스카|쓰레기통 어디예요?'
+  ]],
+  ['taxi','교통 · 길 찾기','',[
+   'ここに行きたいです|koko ni ikitai desu|코코니 이키타이데스|여기 가고 싶어요 (지도를 보여주며)',
+   '駅はどこですか？|eki wa doko desu ka|에키와 도코데스카|역이 어디예요?',
+   'このバスは京都駅に行きますか？|kono basu wa kyōtoeki ni ikimasu ka|코노 바스와 쿄-토에키니 이키마스카|이 버스 교토역 가요?',
+   '降ります|orimasu|오리마스|내릴게요',
+   'ここで止めてください|koko de tomete kudasai|코코데 토메테 쿠다사이|여기서 세워 주세요 (택시)',
+   '何番線ですか？|nanbansen desu ka|난반센데스카|몇 번 승강장이에요?'
+  ]],
+  ['help','도움 · 아플 때','',[
+   '助けてください|tasukete kudasai|타스케테 쿠다사이|도와주세요',
+   'パスポートをなくしました|pasupōto o nakushimashita|파스포-토오 나쿠시마시타|여권을 잃어버렸어요',
+   '財布を盗まれました|saifu o nusumaremashita|사이후오 누스마레마시타|지갑을 도둑맞았어요',
+   '交番はどこですか？|kōban wa doko desu ka|코-방와 도코데스카|파출소가 어디예요?',
+   '警察を呼んでください|keisatsu o yonde kudasai|케-사츠오 욘데 쿠다사이|경찰을 불러 주세요',
+   '気分が悪いです|kibun ga warui desu|키분가 와루이데스|몸이 안 좋아요',
+   'お腹が痛いです|onaka ga itai desu|오나카가 이타이데스|배가 아파요',
+   '花粉症です|kafunshō desu|카훈쇼-데스|꽃가루 알레르기예요',
+   '薬局はどこですか？|yakkyoku wa doko desu ka|약쿄쿠와 도코데스카|약국이 어디예요?',
+   '救急車を呼んでください|kyūkyūsha o yonde kudasai|큐-큐-샤오 욘데 쿠다사이|구급차를 불러 주세요'
+  ]]
+  ]
+};
+</script>
+<script src="../assets/talk.js"></script>
+<script src="../assets/docs.js"></script>
+<script src="../assets/common.js"></script>
+</body>
+</html>
