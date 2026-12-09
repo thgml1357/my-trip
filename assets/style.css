@@ -286,3 +286,9 @@ body{padding-bottom:0}
 .docv .db{display:flex;gap:8px}
 .docv .db button{flex:1;font:inherit;font-size:17px;font-weight:700;height:52px;border-radius:14px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
 .docv .db .pri{flex:2;background:#111;color:#fff}
+
+/* 앱처럼: 스크롤바 숨김, 더블탭 확대·당겨서 튕김 방지 */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none}
+html{touch-action:manipulation}
+html,body{overscroll-behavior-y:none}

@@ -2,6 +2,9 @@
    TRIP = {trip, tabKey, chkKey, tabNames, searchChips, accOpen, accSkip, planHomeOpen, plan, kw, onTab?, after?} */
 (function(){
 var T=window.TRIP;
+/* 핀치(두 손가락) 확대 막기 */
+['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()})});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1) e.preventDefault()},{passive:false});
 try{ if(T.trip) localStorage.setItem('trip-last',T.trip); }catch(e){} /* 다음에 앱을 열면 이 여행으로 바로 열림 */
 
 /* ---------- tabs ---------- */
@@ -12,6 +15,7 @@ try{ if(T.trip) localStorage.setItem('trip-last',T.trip); }catch(e){} /* 다음�
     btns.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===k)});
     [].forEach.call(document.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.id==='tab-'+k)});
     try{localStorage.setItem(T.tabKey,k)}catch(e){}
+    document.body.dataset.tab=k;
     if(T.onTab) T.onTab(k);
   }
   document.addEventListener('click',function(e){
@@ -58,6 +62,21 @@ try{ if(T.trip) localStorage.setItem('trip-last',T.trip); }catch(e){} /* 다음�
     }).join('');
   }
   render(document.getElementById('plan-body'),T.planHomeOpen);
+  /* 날짜 버튼(하단, 옆으로 스크롤): 누르면 그 날 일정만 보여줌 */
+  if(T.flat&&T.dayTabs){
+    var days=document.querySelectorAll('#plan-body .day'), bar=document.createElement('div');
+    bar.className='daybar';
+    bar.innerHTML=T.plan.map(function(d,i){var m=d[0].split(' · '); return '<button type="button" data-day="'+i+'"><b>'+e(m[0])+'</b><span>'+e(m[1]||'')+'</span></button>'}).join('');
+    document.body.appendChild(bar);
+    var pick=function(i){
+      [].forEach.call(days,function(x,k){x.classList.toggle('off',k!==i)});
+      [].forEach.call(bar.children,function(b,k){b.setAttribute('aria-selected',k===i)});
+      var cur=bar.children[i]; if(cur) bar.scrollLeft=Math.max(0,cur.offsetLeft-14);
+    };
+    bar.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b) return; pick(+b.dataset.day); window.scrollTo(0,0);});
+    var now=new Date(), st=new Date((T.tripStart||'2000-01-01')+'T00:00:00'), i0=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-st)/86400000);
+    pick(i0>=0&&i0<days.length?i0:0);
+  }
   render(document.getElementById('plan-body2'),true);
   var src=document.querySelector('#plan>.grid'), dst=document.getElementById('plan-notes2');
   if(src&&dst) dst.innerHTML=src.innerHTML;
