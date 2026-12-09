@@ -53,7 +53,7 @@ try{ if(T.trip) localStorage.setItem('trip-last',T.trip); }catch(e){} /* 다음�
   function render(h,open){
     if(!h) return;
     h.innerHTML=T.plan.map(function(d){
-      if(T.flat) return '<div class="day"><h3 class="dayh">'+e(d[0])+'</h3>'+(d[2]?'<div class="acts" style="margin:8px 0 6px"><a class="act" target="_blank" rel="noopener" href="'+G+'dir/'+d[2].map(q).join('/')+'">이날 코스를 지도로 보기</a></div>':'')+rows(d)+'</div>';
+      if(T.flat) return '<div class="day"><div class="dayhead"><h3 class="dayh">'+e(d[0])+'</h3>'+(d[2]?'<a class="act mapall" target="_blank" rel="noopener" href="'+G+'dir/'+d[2].map(q).join('/')+'">코스 지도</a>':'')+'</div>'+rows(d)+'</div>';
       return '<details class="daydet"'+(open?' open':'')+'><summary><span><b>'+e(d[0])+'</b><small>'+d[1].filter(function(r){return r[3]!=='m'}).length+'개 일정</small></span></summary>'+rows(d)+'</details>';
     }).join('');
   }
