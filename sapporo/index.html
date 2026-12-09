@@ -16,8 +16,8 @@
 <title>삿포로 여행 가이드</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-:root{--brand:#2a7de1;--brand-soft:#e7f1fd;--on-brand:#fff;--sun:#f0b400;--sun-soft:#fff6d6;--sun-ink:#8a6200;--pink:#d94a78;--pink-soft:#fdebf1}
-@media (prefers-color-scheme: dark){:root{--brand:#6ab0ff;--brand-soft:#12233a;--on-brand:#07203f;--sun:#ffd24a;--sun-soft:#2b2410;--sun-ink:#ffd24a;--pink:#ff8fb0;--pink-soft:#2e1620}}
+:root{--brand:#111114;--brand-soft:#f4f4f6;--on-brand:#fff;--sun:#111114;--sun-soft:#f4f4f6;--sun-ink:#111114;--pink:#111114;--pink-soft:#f4f4f6}
+@media (prefers-color-scheme: dark){:root{--brand:#f3f3f5;--brand-soft:#18181a;--on-brand:#0c0c0d;--sun:#f3f3f5;--sun-soft:#18181a;--sun-ink:#f3f3f5;--pink:#f3f3f5;--pink-soft:#18181a}}
 body{font-size:18px}
 h2{font-size:28px;border-left:6px solid var(--brand);padding-left:12px}
 .top .in{height:58px}
@@ -34,9 +34,9 @@ nav.tabs button[aria-selected="true"]{color:var(--brand)}
 .bbtn .go{margin-left:auto;font-size:24px;font-weight:400}
 .sched .r{grid-template-columns:62px 1fr;gap:8px;padding:13px 0 13px 10px}
 .sched .r.hasra{grid-template-columns:62px 1fr auto}
-.sched .tm{font-size:15px;color:var(--brand)}
+.sched .tm{font-size:15px;color:var(--sub)}
 .sched .r.key{background:var(--brand-soft);border-left-color:var(--brand)}
-.sched .r.key .tm{color:var(--brand)}
+.sched .r.key .tm{color:var(--ink)}
 .sched .tx{font-size:19px;line-height:1.5}
 .sched .tx small{font-size:16px;margin-top:3px}
 .sched .r.mv .tx{font-size:16px}
@@ -45,7 +45,7 @@ nav.tabs button[aria-selected="true"]{color:var(--brand)}
 .sched .ra .act{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .place{padding:20px 0}
 .pzh{font-size:24px}
-.pko{font-size:16px;color:var(--brand)}
+.pko{font-size:16px;color:var(--sub)}
 .place .pdesc{font-size:17px}
 .place .ptip{font-size:16px}
 .ptop{cursor:auto;align-items:flex-start}
@@ -54,7 +54,7 @@ nav.tabs button[aria-selected="true"]{color:var(--brand)}
 .check input{width:26px;height:26px;accent-color:var(--brand)}
 .steps li,.card li{font-size:18px}
 table{font-size:16px}
-th{color:var(--brand)}
+th{color:var(--sub)}
 .note{font-size:17px}
 .mylist b{font-size:18px}
 .mylist small{font-size:14px}
@@ -74,15 +74,13 @@ th{color:var(--brand)}
 .fine h3{font-size:14px;color:var(--sub);margin:0 0 6px}
 .fine ul{padding-left:18px}
 .fine li{font-size:13px;color:var(--sub);margin:4px 0;line-height:1.5}
-.fine a{color:var(--brand)}
-:root{--orange:#e0792a;--orange-soft:#fdeee0}
-@media (prefers-color-scheme: dark){:root{--orange:#ffa75a;--orange-soft:#33200f}}
+.fine a{color:var(--sub);text-decoration:underline}
 body{overflow-x:hidden}
 .sched .tx{min-width:0;overflow-wrap:anywhere}
 .sched .r>.stp{grid-column:2/-1}
 .stp{list-style:none;counter-reset:s;margin:6px 0 0;padding:0;min-width:0}
 .stp li{counter-increment:s;position:relative;padding-left:36px;margin:9px 0;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
-.stp li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:800;font-size:14px;display:grid;place-items:center}
+.stp li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--sub);color:var(--on-brand);font-weight:800;font-size:14px;display:grid;place-items:center}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .pd{font-size:18px;margin:8px 0}
 .pt{font-size:16px;color:var(--sub);margin:8px 0 12px}
