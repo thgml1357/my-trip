@@ -47,7 +47,7 @@ try{ if(T.trip) localStorage.setItem('trip-last',T.trip); }catch(e){} /* 다음�
     if(x[0]==='doc') return '<button class="act" type="button" data-doc-open="'+x[1]+'" data-else-pop="'+x[2]+'">'+e(x[3])+'</button>';
     return '<button class="act" type="button" data-pop="'+x[1]+'">'+e(x[2])+'</button>';
   }
-  function side(x){return x[0]==='map'||x[0]==='route'}
+  function side(){return true} /* 버튼은 항상 오른쪽 */
   function rows(d){
     return '<div class="sched">'+d[1].map(function(i){
       var a=i[4]||[], sd=a.filter(side), un=a.filter(function(x){return !side(x)});
