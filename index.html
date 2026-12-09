@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>우리 여행</title>
 <script>
-try{ if(!/[?&]home\b/.test(location.search)){ var t=localStorage.getItem('trip-last'); if(t==='japan'||t==='taiwan'||t==='sapporo') location.replace(t+'/'); } }catch(e){}
+try{ if(!/[?&]home\b/.test(location.search)){ var t=localStorage.getItem('trip-last'); if(t==='taiwan'||t==='sapporo') location.replace(t+'/'); } }catch(e){}
 </script>
 <style>
 :root{--bg:#fff;--ink:#111114;--sub:#6e6e76;--line:#e9e9ec;--soft:#f4f4f6;--accent:#c8102e;--green:#16803f;--brand:#2a7de1;--on-brand:#fff}
@@ -51,12 +51,6 @@ a.trip .go{float:right;font-size:17px;line-height:1}
     <span class="meta">2026년 12월 24일 – 27일 <span class="go">›</span></span>
   </a>
 
-  <a class="trip" href="japan/" id="jp">
-    <span class="row"><b>일본 · 교토</b><span class="chip plan" id="jpchip">계획 중</span></span>
-    <span class="city">벚꽃 여행</span>
-    <span class="meta">2027년 3월 29일 – 4월 2일 <span class="go">›</span></span>
-  </a>
-
   <a class="trip" href="taiwan/" id="tw">
     <span class="row"><b>대만</b><span class="chip" id="twchip">다녀옴</span></span>
     <span class="city">타이베이 · 3박 4일</span>
@@ -66,7 +60,7 @@ a.trip .go{float:right;font-size:17px;line-height:1}
   <p class="offstat" id="offstat"></p>
 </main>
 <script>
-[].forEach.call(document.querySelectorAll('a.trip'),function(a){a.addEventListener('click',function(){try{localStorage.setItem('trip-last',{sp:'sapporo',jp:'japan',tw:'taiwan'}[a.id])}catch(e){}})});
+[].forEach.call(document.querySelectorAll('a.trip'),function(a){a.addEventListener('click',function(){try{localStorage.setItem('trip-last',{sp:'sapporo',tw:'taiwan'}[a.id])}catch(e){}})});
 (function(){
   var n=new Date(), d=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate(), c=document.getElementById('twchip');
   if(d<20261107) c.textContent='출발 전';
