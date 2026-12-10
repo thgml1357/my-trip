@@ -195,6 +195,11 @@ body[data-tab="home"] .daybar{display:flex}
 /* 버튼은 항상 오른쪽 */
 .sched .ra{align-self:start;flex-direction:column;align-items:flex-end;gap:6px}
 .sched .ra .act{height:36px;padding:0 14px;font-size:14px;white-space:nowrap}
+
+.qlock{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.qrow2{display:flex;gap:8px}
+.qrow2 input{flex:1;min-width:0;font-size:17px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:inherit}
+.qrow2 button{flex:none;padding:10px 18px;font-size:17px}
 </style>
 </head>
 <body>
@@ -375,7 +380,8 @@ body[data-tab="home"] .daybar{display:flex}
 <a class="bbtn" href="https://maps.google.com/?q=43.0575838,141.3475212" target="_blank" rel="noopener" style="margin-top:12px"><span>지도 열기<small>오도리 공원 · 타누키코지 근처</small></span><span class="go">↗</span></a>
 <div class="docs" style="margin-top:12px"><div class="docslot" data-doc="hotel" data-label="숙소 입실 안내 (에어비앤비)"></div></div></template>
 <template id="pop-entry"><h3>입국심사 QR</h3>
-<p class="fs" style="font-size:16px;color:inherit;margin:4px 0 8px">이름을 눌러 <b>QR</b>을 크게 열어요. 사진은 이 폰 안에만 저장돼요.</p>
+<p class="fs" style="font-size:16px;color:inherit;margin:4px 0 8px">이름을 눌러 <b>QR</b>을 크게 열어요.</p>
+<div class="qlock" data-qr-lock><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">QR이 비어 있으면 <b>가족 비밀번호</b>를 한 번만 입력하세요.</p><div class="qrow2"><input id="qpw" type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs" id="qmsg" style="margin:6px 0 0"></p></div>
 <div class="docs"><div class="docslot" data-doc="qr1" data-label="전상운"></div><div class="docslot" data-doc="qr2" data-label="박지현"></div><div class="docslot" data-doc="qr3" data-label="홍요한"></div><div class="docslot" data-doc="qr4" data-label="전소희"></div><div class="docslot" data-doc="qr5" data-label="전형준"></div></div></template>
 <template id="pop-sos"><h3>비상 연락처</h3>
 <a class="tel" href="tel:110"><span>경찰</span><b>110</b></a>
@@ -556,5 +562,32 @@ window.TALK={
 <script src="../assets/talk.js"></script>
 <script src="../assets/docs.js"></script>
 <script src="../assets/common.js"></script>
+<script>
+(function(){
+  var ks=['qr1','qr2','qr3','qr4','qr5'];
+  function b64(x){var s=atob(x),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+  function say(t){var m=document.getElementById('qmsg');if(m)m.textContent=t}
+  function hideIfSaved(){
+    var l=document.querySelector('#pbody [data-qr-lock]'); if(!l||!window.docsGet) return;
+    window.docsGet('qr1').then(function(b){if(b&&l.parentNode)l.parentNode.removeChild(l)}).catch(function(){});
+  }
+  new MutationObserver(hideIfSaved).observe(document.getElementById('pbody'),{childList:true});
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('[data-qr-unlock]')) return;
+    var pw=document.getElementById('qpw').value.trim(); if(!pw) return;
+    say('여는 중…');
+    fetch('../assets/qr.enc').then(function(r){return r.json()}).then(function(j){
+      return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
+      }).then(function(key){
+        return Promise.all(ks.map(function(k){var p=j.items[k].split('.');
+          return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p[0])},key,b64(p[1])).then(function(buf){return window.docsPut(k,new Blob([buf],{type:'image/png'}))});
+        }));
+      });
+    }).then(function(){say('열렸어요');window.docsRefresh();var l=document.querySelector('#pbody [data-qr-lock]');if(l)setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},800)})
+      .catch(function(){say('비밀번호가 맞지 않아요. 인터넷이 필요할 수 있어요.')});
+  });
+})();
+</script>
 </body>
 </html>
