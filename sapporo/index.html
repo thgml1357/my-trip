@@ -25,7 +25,7 @@ body{font-size:18px;background:var(--bg);overflow-x:hidden}
 .top span{font-size:14px}
 .top .back{color:var(--sub)}
 nav.tabs{background:var(--card);border-top:0;box-shadow:0 -2px 14px rgba(24,40,72,.08)}
-nav.tabs .in{grid-template-columns:repeat(4,1fr)}
+nav.tabs .in{grid-template-columns:repeat(5,1fr)}
 nav.tabs button{font-size:14px;gap:4px;letter-spacing:0}
 nav.tabs svg{width:26px;height:26px}
 nav.tabs button[aria-selected="true"]{color:var(--brand)}
@@ -197,6 +197,16 @@ body[data-tab="home"] .daybar{display:flex}
 .sched .ra .act{height:36px;padding:0 14px;font-size:14px;white-space:nowrap}
 
 .qlock{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+#book .hrow{flex-wrap:wrap;align-items:baseline}
+#book .hrow b{flex:1;text-align:right;min-width:0;overflow-wrap:anywhere}
+#book .hrow span{flex:none;color:var(--sub)}
+#book .hrow.stk{flex-direction:column;gap:3px}
+#book .hrow.stk b{text-align:left}
+.bh{font-size:19px;margin:22px 0 4px}
+.sec{letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
+.ok{color:inherit}
+.bbar2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bbar2 .bbtn{flex:1 1 100%;min-height:50px;font-size:17px}
 .qrow2{display:flex;flex-direction:column;gap:8px}
 .qrow2 input{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:inherit}
 .qrow2 button{width:100%;padding:12px 18px;font-size:17px}
@@ -217,6 +227,22 @@ body[data-tab="home"] .daybar{display:flex}
     <button class="qtile red" type="button" data-pop="sos"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.4v.2"/></svg></span><span class="lb">비상 연락처</span></button>
   </div>
   <section id="plan"><h2>일정</h2><div id="plan-body"></div></section>
+</div><div class="pane" id="tab-book" role="tabpanel">
+<section id="book"><h2>예약 · 티켓</h2>
+<div class="qlock" data-qr-lock="info"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">예약번호와 계정은 <b>가족 비밀번호</b>를 한 번 입력하면 보여요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
+<h3 class="bh">✈️ 항공 (에어로케이)</h3>
+<div class="card"><div class="hrow"><span>예약번호</span><b class="sec" data-sec="air_pnr">🔒 잠김</b></div><div class="hrow stk"><span>가는 편 · RF356</span><b>12/24(목) 13:30 청주 → 16:00 신치토세</b></div><div class="hrow stk"><span>오는 편 · RF351</span><b>12/27(일) 11:30 신치토세 → 14:45 청주</b></div><div class="hrow"><span>수하물</span><b>가는 편 15kg · 오는 편 20kg</b></div><div class="hrow stk"><span>좌석 · 전소희</span><b>15F 가는 편 · 17F 오는 편</b></div><div class="hrow stk"><span>좌석 · 박지현</span><b>16F 가는 편 · 18F 오는 편</b></div><div class="hrow"><span>여권 입력</span><b class="ok">5명 완료</b></div>
+<div class="bbar2"><button class="act" type="button" data-pop="flight">항공 정보 ↗</button></div></div>
+<h3 class="bh">🏠 숙소 (에어비앤비)</h3>
+<div class="card"><div class="hrow stk"><span>숙소명</span><b>モンドミオ南2条 802 (MDS802)</b></div><div class="hrow stk"><span>일본 주소 (택시용)</span><b>〒060-0062 北海道札幌市中央区南2条西7丁目8</b></div><div class="hrow stk"><span>체크인 / 아웃</span><b>12/24 16:00 – 12/27 11:00</b></div><div class="hrow"><span>예약 코드</span><b class="sec" data-sec="hotel_code">🔒 잠김</b></div><div class="hrow"><span>사전 체크인</span><b class="ok">5/5명 제출 완료 (100%)</b></div><div class="hrow"><span>총 결제</span><b class="sec" data-sec="hotel_total">🔒 잠김</b></div>
+<div class="bbar2"><a class="bbtn sec-link" data-sec-href="checkin_url" target="_blank" rel="noopener" hidden><span>체크인 페이지 열기</span><span class="go">↗</span></a><a class="act" href="https://maps.google.com/?q=43.0575838,141.3475212" target="_blank" rel="noopener">구글 지도 ↗</a><button class="act" type="button" data-pop="hotel">숙소 정보 ↗</button></div></div>
+<h3 class="bh">🛂 비짓재팬웹 (VJW)</h3>
+<div class="card"><div class="hrow"><span>계정</span><b class="sec" data-sec="vjw_acct">🔒 잠김</b></div><div class="hrow"><span>등록 현황</span><b class="ok">5명 입국·세관 QR 발급 완료</b></div><div class="hrow"><span>남은 것</span><b>출국 전 검역 건강 체크만 확인</b></div>
+<div class="bbar2"><button class="act" type="button" data-pop="entry">입국심사 QR 열기</button><a class="act" href="https://vjw-lp.digital.go.jp/ko/" target="_blank" rel="noopener">Visit Japan Web ↗</a></div></div>
+<h3 class="bh">🍺 키린 맥주 치토세 공장</h3>
+<div class="card"><div class="hrow"><span>예약 ID</span><b class="sec" data-sec="kirin_id">🔒 잠김</b></div><div class="hrow stk"><span>투어</span><b>一番搾り おいしさ実感ツアー (90분 · 시음 3잔)</b></div><div class="hrow"><span>일시</span><b>12/25(금) 14:30 – 16:00</b></div><div class="hrow"><span>접수</span><b>14:20까지 도착</b></div><div class="hrow stk"><span>인원 · 금액</span><b class="ok">성인 5명 · 5,000엔 결제 완료</b></div><div class="hrow stk"><span>가는 길</span><b>삿포로역 → JR 나가쓰역(約45분) → 걸어서 13~15분</b></div><div class="hrow"><span>변경 · 취소</span><b>시작 30분 전까지 무료</b></div><div class="hrow"><span>로그인 계정</span><b class="sec" data-sec="kirin_acct">🔒 잠김</b></div>
+<div class="bbar2"><a class="act" href="https://kirinfactory.revn.jp/guest/login" target="_blank" rel="noopener">예약 확인 · 취소 ↗</a><a class="act" href="https://maps.google.com/?q=キリンビール北海道千歳工場" target="_blank" rel="noopener">지도 ↗</a></div></div>
+</section>
 </div><div class="pane" id="tab-places" role="tabpanel">
 <section id="spots"><h2>일정에 나오는 곳</h2><p class="more" style="margin-top:0">카드를 누르면 자세한 설명이 나와요.</p><div class="pgrid"><button class="pcard" type="button" data-pop="place-1"><i>1일차</i><b>大通公園</b><span>오도리 공원</span></button><button class="pcard" type="button" data-pop="place-2"><i>1일차</i><b>ミュンヘン・クリスマス市</b><span>크리스마스 시장</span></button><button class="pcard" type="button" data-pop="place-3"><i>1일차</i><b>ホワイトイルミネーション</b><span>화이트 일루미네이션</span></button><button class="pcard" type="button" data-pop="place-4"><i>2일차</i><b>北海道庁旧本庁舎</b><span>홋카이도 구 본청사 (붉은 벽돌 청사)</span></button><button class="pcard" type="button" data-pop="place-5"><i>2일차</i><b>札幌市時計台</b><span>삿포로 시계탑</span></button><button class="pcard" type="button" data-pop="place-6"><i>2일차</i><b>さっぽろテレビ塔</b><span>삿포로 TV탑</span></button><button class="pcard" type="button" data-pop="place-7"><i>2일차</i><b>二条市場</b><span>니조 시장</span></button><button class="pcard" type="button" data-pop="place-8"><i>2일차</i><b>狸小路商店街</b><span>타누키코지 상점가</span></button><button class="pcard" type="button" data-pop="place-9"><i>3일차</i><b>小樽運河</b><span>오타루 운하</span></button><button class="pcard" type="button" data-pop="place-10"><i>3일차</i><b>堺町通り</b><span>사카이마치 거리</span></button><button class="pcard" type="button" data-pop="place-11"><i>3일차</i><b>小樽オルゴール堂</b><span>오타루 오르골당</span></button><button class="pcard" type="button" data-pop="place-12"><i>3일차</i><b>ルタオ本店</b><span>르타오 본점 (디저트)</span></button><button class="pcard" type="button" data-pop="place-13"><i>선택</i><b>藻岩山</b><span>모이와산 야경</span></button><button class="pcard" type="button" data-pop="place-14"><i>선택</i><b>サッポロビール博物館</b><span>삿포로 맥주 박물관</span></button></div></section>
 <section id="food"><h2>음식점 · 카페</h2><p class="more" style="margin-top:0">5명이 같이 앉을 수 있는지 먼저 확인하세요. 크리스마스 때는 예약하면 편해요.</p><div class="pgrid"><button class="pcard" type="button" data-pop="place-15"><i>라멘</i><b>元祖さっぽろラーメン横丁</b><span>스스키노 라멘 골목</span></button><button class="pcard" type="button" data-pop="place-16"><i>고기</i><b>ジンギスカン だるま</b><span>징기스칸 (양고기 구이) · 다루마</span></button><button class="pcard" type="button" data-pop="place-17"><i>카레</i><b>スープカレー</b><span>수프카레</span></button><button class="pcard" type="button" data-pop="place-18"><i>스시</i><b>札幌 寿司</b><span>스시</span></button><button class="pcard" type="button" data-pop="place-19"><i>디저트</i><b>六花亭 札幌本店</b><span>롯카테이 (디저트 · 카페)</span></button><button class="pcard" type="button" data-pop="place-20"><i>디저트</i><b>北菓楼 札幌本店</b><span>키타카로 (슈크림 · 기념품)</span></button><button class="pcard" type="button" data-pop="place-21"><i>해산물</i><b>二条市場 海鮮丼</b><span>해산물 덮밥 (니조 시장)</span></button></div>
@@ -338,6 +364,7 @@ body[data-tab="home"] .daybar{display:flex}
 
 <nav class="tabs" role="tablist"><div class="in">
 <button role="tab" data-tab="home"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</button>
+<button role="tab" data-tab="book"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>예약</button>
 <button role="tab" data-tab="places"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장소</button>
 <button role="tab" data-tab="talk"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>회화</button>
 <button role="tab" data-tab="guide"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>준비</button>
@@ -376,7 +403,7 @@ body[data-tab="home"] .daybar{display:flex}
 <div class="docs" style="margin-top:12px"><div class="docslot" data-doc="hotel" data-label="숙소 입실 안내 (에어비앤비)"></div></div></template>
 <template id="pop-entry"><h3>입국심사 QR</h3>
 <p class="fs" style="font-size:16px;color:inherit;margin:4px 0 8px">이름을 눌러 <b>QR</b>을 크게 열어요.</p>
-<div class="qlock" data-qr-lock><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">QR이 비어 있으면 <b>가족 비밀번호</b>를 한 번만 입력하세요.</p><div class="qrow2"><input id="qpw" type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs" id="qmsg" style="margin:6px 0 0"></p></div>
+<div class="qlock" data-qr-lock="qr1"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">QR이 비어 있으면 <b>가족 비밀번호</b>를 한 번만 입력하세요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
 <div class="docs"><div class="docslot" data-doc="qr1" data-label="전상운" data-noadd></div><div class="docslot" data-doc="qr2" data-label="박지현" data-noadd></div><div class="docslot" data-doc="qr3" data-label="홍요한" data-noadd></div><div class="docslot" data-doc="qr4" data-label="전소희" data-noadd></div><div class="docslot" data-doc="qr5" data-label="전형준" data-noadd></div></div></template>
 <template id="pop-sos"><h3>비상 연락처</h3>
 <a class="tel" href="tel:110"><span>경찰</span><b>110</b></a>
@@ -561,26 +588,39 @@ window.TALK={
 (function(){
   var ks=['qr1','qr2','qr3','qr4','qr5'];
   function b64(x){var s=atob(x),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
-  function say(t){var m=document.getElementById('qmsg');if(m)m.textContent=t}
-  function hideIfSaved(){
-    var l=document.querySelector('#pbody [data-qr-lock]'); if(!l||!window.docsGet) return;
-    window.docsGet('qr1').then(function(b){if(b&&l.parentNode)l.parentNode.removeChild(l)}).catch(function(){});
+  function fill(){
+    if(!window.docsGet) return;
+    window.docsGet('info').then(function(b){
+      if(!b) return;
+      return new Response(b).text().then(function(t){
+        var o=JSON.parse(t);
+        [].forEach.call(document.querySelectorAll('[data-sec]'),function(el){var v=o[el.dataset.sec]; if(v){el.textContent=v; el.classList.add('open')}});
+        [].forEach.call(document.querySelectorAll('[data-sec-href]'),function(el){var v=o[el.dataset.secHref]; if(v){el.href=v; el.hidden=false}});
+      });
+    }).catch(function(){});
   }
-  new MutationObserver(hideIfSaved).observe(document.getElementById('pbody'),{childList:true});
+  function hideLocks(){
+    [].forEach.call(document.querySelectorAll('[data-qr-lock]'),function(l){
+      window.docsGet&&window.docsGet(l.dataset.qrLock).then(function(b){if(b&&l.parentNode)l.parentNode.removeChild(l)}).catch(function(){});
+    });
+    fill();
+  }
+  new MutationObserver(hideLocks).observe(document.getElementById('pbody'),{childList:true});
+  setTimeout(hideLocks,300);
   document.addEventListener('click',function(e){
-    if(!e.target.closest('[data-qr-unlock]')) return;
-    var pw=document.getElementById('qpw').value.trim(); if(!pw) return;
-    say('여는 중…');
+    var bt=e.target.closest('[data-qr-unlock]'); if(!bt) return;
+    var box=bt.closest('[data-qr-lock]'), msg=box.querySelector('.qmsg'), pw=box.querySelector('input').value.trim(); if(!pw) return;
+    msg.textContent='여는 중…';
     fetch('../assets/qr.enc').then(function(r){return r.json()}).then(function(j){
       return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){
         return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
       }).then(function(key){
-        return Promise.all(ks.map(function(k){var p=j.items[k].split('.');
-          return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p[0])},key,b64(p[1])).then(function(buf){return window.docsPut(k,new Blob([buf],{type:'image/png'}))});
+        return Promise.all(ks.concat('info').map(function(k){var p=j.items[k].split('.');
+          return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p[0])},key,b64(p[1])).then(function(buf){return window.docsPut(k,new Blob([buf],{type:k==='info'?'application/json':'image/png'}))});
         }));
       });
-    }).then(function(){say('열렸어요');window.docsRefresh();var l=document.querySelector('#pbody [data-qr-lock]');if(l)setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},800)})
-      .catch(function(){say('비밀번호가 맞지 않아요. 인터넷이 필요할 수 있어요.')});
+    }).then(function(){msg.textContent='열렸어요';window.docsRefresh();fill();setTimeout(hideLocks,800)})
+      .catch(function(){msg.textContent='비밀번호가 맞지 않아요. 인터넷이 필요할 수 있어요.'});
   });
 })();
 </script>
