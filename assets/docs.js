@@ -44,7 +44,7 @@
       get(el.dataset.docOpen).then(function(b){ sm.textContent=b?'저장된 QR을 바로 크게 보기':'신청하고 QR 사진을 넣어 두세요'; }).catch(function(){});
     });
   }
-  window.docsRefresh=refresh;
+  window.docsRefresh=refresh; window.docsPut=put; window.docsGet=get;
 
   function view(k){
     get(k).then(function(b){
