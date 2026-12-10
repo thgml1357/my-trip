@@ -35,7 +35,7 @@
           var u=URL.createObjectURL(b);
           el.innerHTML='<img alt="" src="'+u+'"><span class="dl">'+esc(lab)+'<small>저장됨</small></span><span class="acts"><button class="act" type="button" data-doc-view="'+k+'">크게 보기</button></span>';
         }else{
-          el.innerHTML='<span class="dl">'+esc(lab)+'<small>사진을 넣어 두세요</small></span><span class="acts"><button class="act" type="button" data-doc-add="'+k+'">사진 넣기</button></span>';
+          el.innerHTML=el.hasAttribute('data-noadd')?'<span class="dl">'+esc(lab)+'<small>비밀번호를 입력하면 열려요</small></span>':'<span class="dl">'+esc(lab)+'<small>사진을 넣어 두세요</small></span><span class="acts"><button class="act" type="button" data-doc-add="'+k+'">사진 넣기</button></span>';
         }
       }).catch(function(){el.innerHTML='<span class="dl">'+esc(lab)+'<small>이 브라우저에서는 저장할 수 없어요</small></span>'});
     });
