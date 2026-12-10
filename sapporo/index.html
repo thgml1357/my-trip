@@ -229,6 +229,17 @@ body[data-tab="home"] .daybar{display:flex}
 .qrow2{display:flex;flex-direction:column;gap:8px}
 .qrow2 input{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:inherit}
 .qrow2 button{width:100%;padding:12px 18px;font-size:17px}
+
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chead h2{margin:0}
+.chead .act{height:38px;font-size:15px}
+.check li.ed{display:flex;gap:8px;align-items:center;padding:6px 0}
+.check li.ed input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:0;border-radius:12px;background:var(--soft);color:inherit}
+.check li.ed .del{flex:none;height:38px;font-size:14px;padding:0 12px;background:var(--accent-soft);color:var(--accent)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border:0;border-radius:14px;background:var(--soft);color:inherit}
+.addrow .act{flex:none;height:44px}
+.chkreset{margin-top:10px;width:100%;justify-content:center;background:var(--soft);color:var(--sub)}
 </style>
 </head>
 <body>
@@ -255,7 +266,7 @@ body[data-tab="home"] .daybar{display:flex}
 <div class="card ft"><div class="ftop"><span class="tag">RF351</span><span>12/27 (일) · 수하물 20kg</span></div><div class="froute"><div class="fp"><b>CTS 11:30</b><small>삿포로 출발</small></div><div class="fm">→ 3h 15m →</div><div class="fp r"><b>CJJ 14:45</b><small>청주 도착</small></div></div><p class="fnote">소희 17F / 지현 18F · 일본 출발편은 온라인 체크인이 안 돼요 (공항 카운터 3층, 09:00부터)</p></div>
 <div class="bbar2"><button class="act" type="button" data-pop="flight">항공 정보 ↗</button></div>
 <h3 class="bh">🏠 숙소 (에어비앤비)</h3>
-<div class="card"><div class="hrow stk"><span>숙소명</span><b>モンドミオ南2条 802 (MDS802)</b></div><div class="hrow stk"><span>일본 주소 (택시용)</span><b>〒060-0062 北海道札幌市中央区南2条西7丁目8</b></div><div class="hrow stk"><span>체크인 / 아웃</span><b>12/24 16:00 – 12/27 11:00</b></div><div class="hrow"><span>현관·객실 비밀번호</span><b class="sec" data-sec="hotel_door">🔒 잠김</b></div><div class="hrow"><span>예약 코드</span><b class="sec" data-sec="hotel_code">🔒 잠김</b></div><div class="hrow"><span>사전 체크인</span><b class="ok">5/5명 제출 완료 (100%)</b></div><div class="hrow"><span>총 결제</span><b class="sec" data-sec="hotel_total">🔒 잠김</b></div>
+<div class="card"><div class="hrow stk"><span>숙소명</span><b>モンドミオ南2条 802 (MDS802)</b><b>몬도미오 미나미2조 · 8층 802호</b></div><div class="hrow stk"><span>일본 주소 (택시용)</span><b>〒060-0062 北海道札幌市中央区南2条西7丁目8</b></div><div class="hrow stk"><span>체크인 / 아웃</span><b>12/24 16:00 – 12/27 11:00</b></div><div class="hrow"><span>현관·객실 비밀번호</span><b class="sec" data-sec="hotel_door">🔒 잠김</b></div><div class="hrow"><span>예약 코드</span><b class="sec" data-sec="hotel_code">🔒 잠김</b></div><div class="hrow"><span>사전 체크인</span><b class="ok">5/5명 제출 완료 (100%)</b></div><div class="hrow"><span>총 결제</span><b class="sec" data-sec="hotel_total">🔒 잠김</b></div>
 <div class="bbar2"><a class="act" href="https://cohabit-home.net/housemanual/mds/Directions_to_MDS" target="_blank" rel="noopener">오시는 길</a><a class="act" href="https://cohabit-home.net/housemanual/mds/MDS_Check-in_Instructions.pdf" target="_blank" rel="noopener">출입 안내</a><a class="act" href="https://maps.app.goo.gl/XatQsxpuwcfQvf9n7" target="_blank" rel="noopener">지도</a></div>
 <div class="bbar2"><a class="act" href="https://youtu.be/PBa71DxN4dE" target="_blank" rel="noopener">비번 사용 영상</a><a class="act" href="https://youtube.com/shorts/yoV5ox35tGU" target="_blank" rel="noopener">문 잠그기 영상</a></div>
 <p class="fs" style="margin:10px 0 0">건물이 새 건물이라 <b>구글 지도가 아직 업데이트되지 않았어요.</b> 사진에 나온 <b>공사 중인 구역</b>이 숙소예요. 802호는 <b>8층</b>이에요.</p>
@@ -303,22 +314,11 @@ body[data-tab="home"] .daybar{display:flex}
 <p class="more" style="margin-top:0">5명 모두 신청이 끝났어요. QR은 첫 화면의 <b>입국심사 QR</b> 버튼에서 열어요.</p>
 <a class="bbtn" href="https://vjw-lp.digital.go.jp/ko/" target="_blank" rel="noopener"><span>입국심사 신청하기<small>Visit Japan Web · 인터넷 필요</small></span><span class="go">↗</span></a>
 </section>
-<section id="check"><h2>출발 전 챙기기</h2>
-<div class="card"><ul class="check">
-<li><label><input type="checkbox"><span><b>여권</b> (남은 기간 6개월 이상이면 안전해요)</span></label></li>
-<li><label><input type="checkbox"><span><b>입국심사 QR</b> 5명 모두 만들기</span></label></li>
-<li><label><input type="checkbox"><span>에어비앤비 <b>입실 안내</b> 캡처해 두기 (도어락 번호)</span></label></li>
-<li><label><input type="checkbox"><span><b>방한복</b>: 두꺼운 패딩, 내복(히트텍), 장갑, 모자, 목도리</span></label></li>
-<li><label><input type="checkbox"><span><b>미끄럼 방지 신발</b> 또는 신발에 끼우는 아이젠</span></label></li>
-<li><label><input type="checkbox"><span><b>핫팩</b>과 립밤, 보습제 (건조해요)</span></label></li>
-<li><label><input type="checkbox"><span><b>엔화 현금</b>과 해외 결제 카드</span></label></li>
-<li><label><input type="checkbox"><span><b>eSIM</b> 또는 로밍 (구글 지도가 필요해요)</span></label></li>
-<li><label><input type="checkbox"><span><b>플러그 어댑터</b> (납작한 2핀)</span></label></li>
-<li><label><input type="checkbox"><span>상비약</span></label></li>
-<li><label><input type="checkbox"><span>에코백 · 쓰레기 봉투</span></label></li>
-<li><label><input type="checkbox"><span>보조배터리는 <b>기내 가방</b>에 넣기 (에어로케이 규정 확인)</span></label></li>
-<li><label><input type="checkbox"><span>구글 지도에서 <b>삿포로 오프라인 지도</b> 받기</span></label></li>
-</ul></div>
+<section id="check"><div class="chead"><h2>출발 전 챙기기</h2><button class="act" type="button" id="chkedit">편집</button></div>
+<div class="card"><ul class="check" id="mylist"></ul>
+<div class="addrow"><input id="chknew" type="text" placeholder="챙길 것 추가" enterkeyhint="done" autocomplete="off"><button class="act" type="button" id="chkadd">추가</button></div>
+<button class="act chkreset" type="button" id="chkreset" hidden>기본 목록으로 되돌리기</button></div>
+<p class="fs">추가하거나 고친 목록은 <b>이 폰에만</b> 저장돼요. 폰마다 따로 쓸 수 있어요.</p>
 </section>
 <section id="transit"><h2>삿포로 시내 이동</h2>
 <div class="card"><ul>
@@ -608,6 +608,68 @@ window.TALK={
   ]]
   ]
 };
+</script>
+<script>
+(function(){
+  var KEY='sapporo-list-v2';
+  var D=[
+   ['<b>여권</b> (남은 기간 6개월 이상이면 안전해요)',0],
+   ['<b>입국심사 QR</b> 5명 모두 만들기',1],
+   ['에어비앤비 <b>입실 안내</b> 캡처해 두기 (도어락 번호)',0],
+   ['<b>방한복</b>: 두꺼운 패딩, 내복(히트텍), 장갑, 모자, 목도리',0],
+   ['<b>미끄럼 방지 신발</b>',0],
+   ['<b>핫팩</b>과 립밤, 보습제 (건조해요)',0],
+   ['<b>엔화 현금</b>과 해외 결제 카드',0],
+   ['<b>eSIM</b> 또는 로밍 (구글 지도가 필요해요)',0],
+   ['<b>110v 돼지코</b>',0],
+   ['상비약',0],
+   ['쓰레기 봉투',0],
+   ['보조배터리는 <b>기내 가방</b>에 넣기 (에어로케이 규정 확인)',0],
+   ['구글 지도에서 <b>삿포로 오프라인 지도</b> 받기',0]
+  ];
+  var ul=document.getElementById('mylist'); if(!ul) return;
+  var edit=false, items=null;
+  function defaults(){return D.map(function(d,i){return {id:'d'+i,h:d[0],done:!!d[1]}})}
+  try{items=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!Array.isArray(items)) items=defaults();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function plain(it){if(it.t!=null) return it.t; var d=document.createElement('div'); d.innerHTML=it.h; return d.textContent}
+  function render(){
+    ul.innerHTML='';
+    items.forEach(function(it,i){
+      var li=document.createElement('li');
+      if(edit){
+        li.className='ed';
+        li.innerHTML='<input type="text" value="'+esc(plain(it))+'" data-i="'+i+'" autocomplete="off"><button class="act del" type="button" data-del="'+i+'">삭제</button>';
+      }else{
+        li.innerHTML='<label><input type="checkbox" data-i="'+i+'"'+(it.done?' checked':'')+'><span>'+(it.t!=null?esc(it.t):it.h)+'</span></label>';
+      }
+      ul.appendChild(li);
+    });
+    document.getElementById('chkedit').textContent=edit?'완료':'편집';
+    document.getElementById('chkreset').hidden=!edit;
+  }
+  ul.addEventListener('change',function(e){var i=e.target.dataset.i; if(i==null) return;
+    if(e.target.type==='checkbox'){items[i].done=e.target.checked}
+    else{var v=e.target.value.trim(); if(v){items[i].t=v; delete items[i].h}}
+    save();
+  });
+  ul.addEventListener('click',function(e){var b=e.target.closest('[data-del]'); if(!b) return;
+    items.splice(+b.dataset.del,1); save(); render();
+  });
+  document.getElementById('chkedit').addEventListener('click',function(){
+    if(edit){ [].forEach.call(ul.querySelectorAll('input[type=text]'),function(inp){var v=inp.value.trim(),it=items[inp.dataset.i]; if(it&&v&&v!==plain(it)){it.t=v;delete it.h}}); save(); }
+    edit=!edit; render();
+  });
+  function add(){var f=document.getElementById('chknew'), v=f.value.trim(); if(!v) return;
+    items.push({id:'u'+Date.now(),t:v,done:false}); f.value=''; save(); render();
+  }
+  document.getElementById('chkadd').addEventListener('click',add);
+  document.getElementById('chknew').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});
+  document.getElementById('chkreset').addEventListener('click',function(){if(confirm('기본 목록으로 되돌릴까요? 추가하거나 고친 항목이 사라져요.')){items=defaults();save();edit=false;render()}});
+  render();
+})();
 </script>
 <script src="../assets/talk.js"></script>
 <script src="../assets/docs.js"></script>
