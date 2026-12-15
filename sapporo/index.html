@@ -202,6 +202,7 @@ body[data-tab="home"] .daybar{display:flex}
 #book .hrow span{flex:none;color:var(--sub)}
 #book .hrow.stk{flex-direction:column;gap:3px}
 #book .hrow.stk b{text-align:left}
+details.more2{margin:4px 0 0}details.more2>summary{list-style:none;cursor:pointer;padding:12px 0 6px;font-weight:700;font-size:15px;color:var(--blue);display:flex;justify-content:flex-end;align-items:center;gap:6px}details.more2>summary::-webkit-details-marker{display:none}details.more2>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-bottom:3px;transition:transform .2s}details.more2[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
 .pk{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.55}
 .pk li{margin:6px 0;font-size:15px}
 .bh{font-size:19px;margin:22px 0 4px}
@@ -268,12 +269,14 @@ body[data-tab="home"] .daybar{display:flex}
 <div class="card ft"><div class="ftop"><span class="tag">RF351</span><span>12/27 (일) · 수하물 20kg</span></div><div class="froute"><div class="fp"><b>CTS 11:30</b><small>삿포로 출발</small></div><div class="fm">→ 3h 15m →</div><div class="fp r"><b>CJJ 14:45</b><small>청주 도착</small></div></div><p class="fnote">소희 17F / 지현 18F · 일본 출발편은 온라인 체크인이 안 돼요 (공항 카운터 3층, 09:00부터)</p></div>
 <div class="bbar2"><button class="act" type="button" data-pop="flight">항공 정보 ↗</button></div>
 <h3 class="bh">🚗 주차 대행 (청주공항)</h3>
-<div class="card"><div class="hrow"><span>업체</span><b>센트럴파킹센터 (주차대행)</b></div><div class="hrow stk"><span>만나는 곳</span><b>청주공항 출입국장 GATE 2번</b></div><div class="hrow"><span>입차</span><b>12/24(목) 11:30</b></div><div class="hrow"><span>귀국</span><b>12/27(일) 14:45 · RF351</b></div><div class="hrow"><span>예약자</span><b>전소희</b></div><div class="hrow stk"><span>발렛 담당 연락처</span><b>010-2257-3316 · 출발할 때 내비게이션의 청주공항 도착 예상 시간을 알려 달라고 해요</b></div><div class="hrow"><span>예약자 연락처</span><b class="sec" data-sec="park_phone">🔒 잠김</b></div><div class="hrow"><span>차량</span><b>쏘렌토</b></div><div class="hrow"><span>차량번호</span><b class="sec" data-sec="park_car">🔒 잠김</b></div><div class="hrow stk"><span>요금</span><b>주차 38,000원 + 발렛 10,000원</b></div><div class="hrow stk"><span>예상 결제</span><b>48,000원 (카드 결제 시 부가세 별도)</b></div><div class="hrow stk"><span>결제 방법</span><b>카드: 출차 당일 현장·모바일 결제</b></div><div class="hrow stk"><span>계좌이체</span><b class="sec" data-sec="park_acct">🔒 잠김</b></div>
+<div class="card"><div class="hrow"><span>업체</span><b>센트럴파킹센터</b></div><div class="hrow stk"><span>만나는 곳</span><b>청주공항 출입국장 GATE 2번</b></div><div class="hrow"><span>입차</span><b>12/24(목) 11:30</b></div><div class="hrow"><span>귀국</span><b>12/27(일) 14:45 · RF351</b></div><div class="hrow"><span>예상 결제</span><b>48,000원 (카드)</b></div><div class="hrow"><span>계좌이체</span><b class="ok">완료</b></div>
+<details class="more2"><summary>자세히 보기</summary>
+<div class="hrow stk"><span>발렛 담당 연락처</span><b>010-2257-3316 · 출발할 때 내비게이션의 청주공항 도착 예상 시간을 알려 달라고 해요</b></div><div class="hrow"><span>예약자</span><b>전소희</b></div><div class="hrow"><span>예약자 연락처</span><b class="sec" data-sec="park_phone">🔒 잠김</b></div><div class="hrow"><span>차량</span><b>쏘렌토</b></div><div class="hrow"><span>차량번호</span><b class="sec" data-sec="park_car">🔒 잠김</b></div><div class="hrow stk"><span>요금</span><b>주차 38,000원 + 발렛 10,000원 (카드 결제 시 부가세 별도)</b></div><div class="hrow stk"><span>결제 방법</span><b>카드: 출차 당일 현장·모바일 결제</b></div>
 <ul class="pk"><li>19시~익일 08시에 입차하면 <b>예약금 1만원을 먼저 결제</b>해요 (하루 전에 취소하면 100% 환불).</li>
-<li>22:00~05:30 입·출차는 <b>비대면</b>으로 운영해요 (이용 방법은 개별 안내).</li>
+<li>22:00~05:30 입·출차는 <b>비대면</b>으로 운영해요.</li>
 <li>물품 회수 <b>5천원</b>. 입고 후 회차는 <b>1만원</b>이 추가돼요.</li>
-<li>출차가 늦어지거나 일정이 바뀌면 <b>회차료 1만원</b>이 추가될 수 있어요.</li>
-<li>출차 전에 <b>차 상태를 꼭 확인</b>하세요. 출차 후 발견한 손상은 원인 확인이 어려워 보상이 제한될 수 있어요.</li></ul>
+<li>출차가 늦어지면 <b>회차료 1만원</b>이 추가될 수 있어요.</li>
+<li>출차 전에 <b>차 상태를 꼭 확인</b>하세요.</li></ul></details>
 <div class="bbar2"><a class="act" href="tel:01022573316">문의 전화</a><a class="act" href="https://itcha.co.kr/reserve/centralparking/list/" target="_blank" rel="noopener">수정·취소 ↗</a></div></div>
 <h3 class="bh">🏠 숙소 (에어비앤비)</h3>
 <div class="card"><div class="hrow stk"><span>숙소명</span><b>モンドミオ南2条 802 (MDS802)</b><b>몬도미오 미나미2조 · 8층 802호</b></div><div class="hrow stk"><span>일본 주소 (택시용)</span><b>〒060-0062 北海道札幌市中央区南2条西7丁目8</b></div><div class="hrow stk"><span>체크인 / 아웃</span><b>12/24 16:00 – 12/27 11:00</b></div><div class="hrow"><span>현관·객실 비밀번호</span><b class="sec" data-sec="hotel_door">🔒 잠김</b></div><div class="hrow"><span>예약 코드</span><b class="sec" data-sec="hotel_code">🔒 잠김</b></div><div class="hrow"><span>사전 체크인</span><b class="ok">5/5명 제출 완료 (100%)</b></div><div class="hrow"><span>총 결제</span><b class="sec" data-sec="hotel_total">🔒 잠김</b></div>
@@ -337,14 +340,14 @@ body[data-tab="home"] .daybar{display:flex}
   <li>기본은 <b>지하철·JR과 걸어서</b> 이동해요. 추위나 짐 때문에 힘들 때만 <b>택시 2대</b>를 타세요 (5명은 한 대에 못 타요).</li>
   <li>택시 요금 참고 (겨울 할증 포함, 2대 합계): 삿포로역 ↔ 숙소 약 2,000~2,400엔 · 숙소 ↔ 스포츠데포 약 3,200~3,800엔 · 나가쓰역 ↔ 키린 공장 약 1,440~1,700엔</li>
   <li>일정의 <b>길찾기</b> 버튼을 누르면 구글 지도가 열려요.</li>
-  <li>삿포로역과 오도리 사이에는 <b>지하 보행로</b>가 이어져 있어 눈을 안 맞고 걸을 수 있어요.</li>
+  <li>삿포로역과 오도리 사이에는 <b>지하 보행로</b>가 이어져 있어 눈을 안 맞고 걸을 수 있어요. 오도리에서 스스키노 쪽도 지하로 이어져요. 쇼핑 이동은 <b>지하를 먼저</b> 찾아보세요.</li>
   <li>지하철 노선: <b>난보쿠선, 도자이선, 도호선</b>이 오도리역에서 만나요.</li>
 </ul></div>
 </section>
 <section id="money"><h2>돈 · 결제</h2>
 <div class="card"><ul>
   <li>카드가 되는 곳이 많지만 <b>현금만 받는 곳</b>도 있어요. 현금을 어느 정도 가지고 다니세요.</li>
-  <li>모자라면 <b>편의점 ATM</b>(세븐일레븐)에서 뽑아요.</li>
+  <li>엔화는 <b>미리 환전해서</b> 가요. 모자라면 <b>편의점 ATM</b>(세븐일레븐)에서 뽑아요.</li>
   <li>카드로 결제할 때 <b>원화(KRW)가 아니라 엔(JPY)</b>으로 결제하세요.</li>
   <li><b>팁은 주지 않아요.</b></li>
 </ul></div>
@@ -476,13 +479,13 @@ window.TRIP={
     ['11:30','청주공항 도착 · 체크인','','',[['pop','flight','항공 정보']],['**출입국장 GATE 2번**에서 주차 대행(센트럴파킹센터)에 차를 맡겨요 (입차 11:30, 쏘렌토)','**항공권에 적힌 터미널**로 가요','**에어로케이 카운터**에서 체크인하고 짐을 부쳐요 (여권, 5명 같이)','보안검색을 받고 **출국심사**를 해요','탑승 게이트로 가요']],
     ['13:30','청주 → 삿포로 출발 (RF356)','16:00 도착 · 비행 약 2시간 30분','k'],
     ['16:00','신치토세공항 도착 · 입국','','',[['pop','entry','입국심사 QR']],['비행기에서 내려 **입국심사(Immigration)** 표지판을 따라가요','**여권**과 **QR**을 보여 줘요 (5명 각자)','**짐 찾기**: 전광판에서 RF356 수취대 번호를 확인해요','**세관(Customs)**을 지나요. 화면 안내에 따라 QR을 보여 줘요','출구로 나오면 도착로비예요']],
-    ['17:15','공항에서 준비하기','','',null,['**ATM**(7-Eleven)에서 엔화를 뽑아요','eSIM이나 로밍을 켜고 구글 지도가 되는지 확인해요','**장갑, 모자, 목도리**를 꺼내 입어요 (밖은 영하예요)']],
+    ['17:15','공항에서 준비하기','','',null,['eSIM이나 로밍을 켜고 구글 지도가 되는지 확인해요','**장갑, 모자, 목도리**를 꺼내 입어요 (밖은 영하예요)']],
     ['17:45','신치토세공항 → 삿포로역','JR 쾌속 에어포트 약 37분','m',[['route','新千歳空港駅','札幌駅']],['공항 안 **"JR" 표지판**을 따라가요 (국내선 터미널 지하 1층, 걸어서 약 10분)','발매기에서 **삿포로행 표 5장**을 사요 (1인 약 1,200엔대)','**쾌속 에어포트(快速エアポート)** 삿포로행을 타요','**삿포로역(札幌)**에서 내려요']],
     ['18:45','삿포로역 → 숙소','지하철 오도리역 + 도보 6분 · 짐이 많으면 택시 2대','m',[['route','札幌駅','43.0575838,141.3475212'],['pop','hotel','숙소 정보']],['**지하철 난보쿠선**을 타고 **오도리역**에서 내려요 (1정거장, 1인 210엔)','오도리역에서 숙소까지 **걸어서 약 6분**이에요','짐이 많거나 추우면 **택시 2대**를 타요 (약 9분, 2대 합쳐 약 2,000~2,400엔)','택시 기사님께 **숙소 정보** 화면을 보여 줘요']],
     ['19:15','숙소 입실 · 짐 풀기','사전 체크인은 5명 모두 끝났어요','',[['pop','hotel','숙소 정보']],['에어비앤비 **입실 안내**를 확인해요 (준비 탭 · 내 서류 사진)','건물이 새 건물이라 **구글 지도가 아직 안 맞아요.** **공사 중인 구역**이 숙소예요','현관과 객실 문은 **같은 비밀번호**예요 (숙소 정보에서 확인)','**8층 802호**로 들어가요','짐을 풀고 **옷을 따뜻하게** 입어요']],
     ['19:45','저녁 · 메뉴 정하기','숙소 근처에서 먹어요 · 메뉴 미정','',[['map','レストラン 札幌']],['**메뉴는 아직 정하지 않았어요.** 장소 탭의 **음식점 · 카페** 카드를 보고 골라요','5명이 같이 앉을 수 있는지 **먼저 물어봐요**','크리스마스 기간이라 **예약이 필요**할 수 있어요']],
-    ['20:45','타누키코지 · 돈키호테','지붕이 있어서 눈을 안 맞아요','',[['map','狸小路商店街'],['map','MEGAドン・キホーテ 札幌本店']],['**타누키코지 상점가**를 걸어요 (숙소에서 가까워요)','**메가 돈키호테 본점**은 24시간이에요. 면세 쇼핑은 **여권**을 가져가요']],
-    ['21:45','(선택) 오도리 일루미네이션','춥지 않으면 가까워요','k',[['map','大通公園 ミュンヘン・クリスマス市']]],
+    ['20:30','오도리 일루미네이션 · 플리마켓','오도리 공원 앞 · 따뜻하게 입어요','',[['map','大通公園 ミュンヘン・クリスマス市'],['map','大通公園 ホワイトイルミネーション']],['**오도리 공원**의 **화이트 일루미네이션**을 구경해요','공원 앞에서 열리는 **플리마켓**도 구경해요','추우면 **오도리역 지하 통로**로 들어가 몸을 녹여요']],
+    ['21:15','타누키코지 · 돈키호테','지붕이 있어서 눈을 안 맞아요','',[['map','狸小路商店街'],['map','MEGAドン・キホーテ 札幌本店']],['**타누키코지 상점가**를 걸어요 (지붕이 있어요)','**메가 돈키호테 본점**은 24시간이에요. 면세 쇼핑은 **여권**을 가져가요','밖이 너무 추우면 **지하 보행 통로**(오도리·스스키노 방향)를 이용해요']],
     ['22:15','숙소로 돌아가기','걸어서 약 10분 · 밤길은 미끄러워요','m',[['route','大通公園 西1丁目','43.0575838,141.3475212']]]
    ],['狸小路商店街','MEGAドン・キホーテ 札幌本店']],
    ['Day 2 · 12/25 (금)',[
