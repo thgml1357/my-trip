@@ -202,6 +202,8 @@ body[data-tab="home"] .daybar{display:flex}
 #book .hrow span{flex:none;color:var(--sub)}
 #book .hrow.stk{flex-direction:column;gap:3px}
 #book .hrow.stk b{text-align:left}
+.pk{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.55}
+.pk li{margin:6px 0;font-size:15px}
 .bh{font-size:19px;margin:22px 0 4px}
 .sec{letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
 .ok{color:inherit}
@@ -259,12 +261,20 @@ body[data-tab="home"] .daybar{display:flex}
   <section id="plan"><h2>일정</h2><div id="plan-body"></div></section>
 </div><div class="pane" id="tab-book" role="tabpanel">
 <section id="book"><h2>예약 · 티켓</h2>
-<div class="qlock" data-qr-lock="info2"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">예약번호와 계정은 <b>가족 비밀번호</b>를 한 번 입력하면 보여요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
+<div class="qlock" data-qr-lock="info3"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">예약번호와 계정은 <b>가족 비밀번호</b>를 한 번 입력하면 보여요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
 <h3 class="bh">✈️ 항공 (에어로케이)</h3>
 <div class="card"><div class="hrow"><span>예약번호</span><b class="sec" data-sec="air_pnr">🔒 잠김</b></div><div class="hrow"><span>여권 입력</span><b>5명 완료</b></div></div>
 <div class="card ft"><div class="ftop"><span class="tag">RF356</span><span>12/24 (목) · 수하물 15kg</span></div><div class="froute"><div class="fp"><b>CJJ 13:30</b><small>청주 출발</small></div><div class="fm">→ 2h 30m →</div><div class="fp r"><b>CTS 16:00</b><small>삿포로 도착</small></div></div><p class="fnote">소희 15F · 지현 16F · 형준 15D · 요한 15E · 상운 16E · 청주공항 11:30까지 도착</p></div>
 <div class="card ft"><div class="ftop"><span class="tag">RF351</span><span>12/27 (일) · 수하물 20kg</span></div><div class="froute"><div class="fp"><b>CTS 11:30</b><small>삿포로 출발</small></div><div class="fm">→ 3h 15m →</div><div class="fp r"><b>CJJ 14:45</b><small>청주 도착</small></div></div><p class="fnote">소희 17F / 지현 18F · 일본 출발편은 온라인 체크인이 안 돼요 (공항 카운터 3층, 09:00부터)</p></div>
 <div class="bbar2"><button class="act" type="button" data-pop="flight">항공 정보 ↗</button></div>
+<h3 class="bh">🚗 주차 대행 (청주공항)</h3>
+<div class="card"><div class="hrow"><span>업체</span><b>센트럴파킹센터 (주차대행)</b></div><div class="hrow stk"><span>만나는 곳</span><b>청주공항 출입국장 GATE 2번</b></div><div class="hrow"><span>입차</span><b>12/24(목) 11:30</b></div><div class="hrow"><span>귀국</span><b>12/27(일) 14:45 · RF351</b></div><div class="hrow"><span>예약자</span><b>전소희</b></div><div class="hrow"><span>연락처</span><b class="sec" data-sec="park_phone">🔒 잠김</b></div><div class="hrow"><span>차량</span><b>쏘렌토</b></div><div class="hrow"><span>차량번호</span><b class="sec" data-sec="park_car">🔒 잠김</b></div><div class="hrow stk"><span>요금</span><b>주차 38,000원 + 발렛 10,000원</b></div><div class="hrow stk"><span>예상 결제</span><b>48,000원 (카드 결제 시 부가세 별도)</b></div><div class="hrow stk"><span>결제 방법</span><b>카드: 출차 당일 현장·모바일 결제</b></div><div class="hrow stk"><span>계좌이체</span><b class="sec" data-sec="park_acct">🔒 잠김</b></div>
+<ul class="pk"><li>19시~익일 08시에 입차하면 <b>예약금 1만원을 먼저 결제</b>해요 (하루 전에 취소하면 100% 환불).</li>
+<li>22:00~05:30 입·출차는 <b>비대면</b>으로 운영해요 (이용 방법은 개별 안내).</li>
+<li>물품 회수 <b>5천원</b>. 입고 후 회차는 <b>1만원</b>이 추가돼요.</li>
+<li>출차가 늦어지거나 일정이 바뀌면 <b>회차료 1만원</b>이 추가될 수 있어요.</li>
+<li>출차 전에 <b>차 상태를 꼭 확인</b>하세요. 출차 후 발견한 손상은 원인 확인이 어려워 보상이 제한될 수 있어요.</li></ul>
+<div class="bbar2"><a class="act" href="tel:01022573316">문의 전화</a><a class="act" href="https://itcha.co.kr/reserve/centralparking/list/" target="_blank" rel="noopener">수정·취소 ↗</a></div></div>
 <h3 class="bh">🏠 숙소 (에어비앤비)</h3>
 <div class="card"><div class="hrow stk"><span>숙소명</span><b>モンドミオ南2条 802 (MDS802)</b><b>몬도미오 미나미2조 · 8층 802호</b></div><div class="hrow stk"><span>일본 주소 (택시용)</span><b>〒060-0062 北海道札幌市中央区南2条西7丁目8</b></div><div class="hrow stk"><span>체크인 / 아웃</span><b>12/24 16:00 – 12/27 11:00</b></div><div class="hrow"><span>현관·객실 비밀번호</span><b class="sec" data-sec="hotel_door">🔒 잠김</b></div><div class="hrow"><span>예약 코드</span><b class="sec" data-sec="hotel_code">🔒 잠김</b></div><div class="hrow"><span>사전 체크인</span><b class="ok">5/5명 제출 완료 (100%)</b></div><div class="hrow"><span>총 결제</span><b class="sec" data-sec="hotel_total">🔒 잠김</b></div>
 <div class="bbar2"><a class="act" href="https://cohabit-home.net/housemanual/mds/Directions_to_MDS" target="_blank" rel="noopener">오시는 길</a><a class="act" href="https://cohabit-home.net/housemanual/mds/MDS_Check-in_Instructions.pdf" target="_blank" rel="noopener">출입 안내</a><a class="act" href="https://maps.app.goo.gl/XatQsxpuwcfQvf9n7" target="_blank" rel="noopener">지도</a></div>
@@ -425,7 +435,7 @@ body[data-tab="home"] .daybar{display:flex}
 <p class="fs" style="margin:0 0 10px">택시 기사님께 이 화면을 보여 주세요</p>
 <div class="hrow"><span>802호</span><b>8층</b></div>
 <div class="hrow"><span>현관·객실 비밀번호</span><b class="sec" data-sec="hotel_door">🔒 잠김</b></div>
-<div class="qlock" data-qr-lock="info2" style="margin-top:10px"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">비밀번호는 <b>가족 비밀번호</b>를 한 번 입력하면 보여요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
+<div class="qlock" data-qr-lock="info3" style="margin-top:10px"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">비밀번호는 <b>가족 비밀번호</b>를 한 번 입력하면 보여요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
 <p class="fs" style="margin:10px 0 0">건물이 새 건물이라 <b>구글 지도가 아직 업데이트되지 않았어요.</b> 사진에 나온 <b>공사 중인 구역</b>이 숙소예요.</p>
 <div class="hrow"><span>사전 체크인</span><b>5명 모두 완료</b></div>
 <div class="hrow"><span>체크인</span><b>12/24 (목) 16:00</b></div>
@@ -436,6 +446,12 @@ body[data-tab="home"] .daybar{display:flex}
 <p class="fs" style="font-size:16px;color:inherit;margin:4px 0 8px">이름을 눌러 <b>QR</b>을 크게 열어요.</p>
 <div class="qlock" data-qr-lock="qr1"><p class="fs" style="font-size:15px;color:inherit;margin:0 0 8px">QR이 비어 있으면 <b>가족 비밀번호</b>를 한 번만 입력하세요.</p><div class="qrow2"><input type="password" autocomplete="off" autocapitalize="none" placeholder="비밀번호"><button class="pri" type="button" data-qr-unlock>열기</button></div><p class="fs qmsg" style="margin:6px 0 0"></p></div>
 <div class="docs"><div class="docslot" data-doc="qr1" data-label="전상운" data-noadd></div><div class="docslot" data-doc="qr2" data-label="박지현" data-noadd></div><div class="docslot" data-doc="qr3" data-label="홍요한" data-noadd></div><div class="docslot" data-doc="qr4" data-label="전소희" data-noadd></div><div class="docslot" data-doc="qr5" data-label="전형준" data-noadd></div></div></template>
+<template id="pop-park"><h3>주차 대행 정보</h3>
+<div class="hrow"><span>업체</span><b>센트럴파킹센터</b></div>
+<div class="hrow"><span>만나는 곳</span><b>출입국장 GATE 2번</b></div>
+<div class="hrow"><span>귀국 출차</span><b>12/27 14:45</b></div>
+<div class="hrow"><span>예상 결제</span><b>48,000원</b></div>
+<div class="bbar2" style="margin-top:12px"><a class="act" href="tel:01022573316">문의 전화</a><a class="act" href="https://itcha.co.kr/reserve/centralparking/list/" target="_blank" rel="noopener">수정·취소 ↗</a></div></template>
 <template id="pop-sos"><h3>비상 연락처</h3>
 <a class="tel" href="tel:110"><span>경찰</span><b>110</b></a>
 <a class="tel" href="tel:119"><span>구급 · 소방</span><b>119</b></a>
@@ -455,7 +471,7 @@ window.TRIP={
   trip:'sapporo', dayTabs:true, tripStart:'2026-12-24', tabKey:'sapporo-tab', chkKey:'sapporo-chk-v1', flat:true, planHomeOpen:true, accOpen:{}, accSkip:{},
   plan:[
    ['Day 1 · 12/24 (목)',[
-    ['11:30','청주공항 도착 · 체크인','','',[['pop','flight','항공 정보']],['**항공권에 적힌 터미널**로 가요','**에어로케이 카운터**에서 체크인하고 짐을 부쳐요 (여권, 5명 같이)','보안검색을 받고 **출국심사**를 해요','탑승 게이트로 가요']],
+    ['11:30','청주공항 도착 · 체크인','','',[['pop','flight','항공 정보']],['**출입국장 GATE 2번**에서 주차 대행(센트럴파킹센터)에 차를 맡겨요 (입차 11:30, 쏘렌토)','**항공권에 적힌 터미널**로 가요','**에어로케이 카운터**에서 체크인하고 짐을 부쳐요 (여권, 5명 같이)','보안검색을 받고 **출국심사**를 해요','탑승 게이트로 가요']],
     ['13:30','청주 → 삿포로 출발 (RF356)','16:00 도착 · 비행 약 2시간 30분','k'],
     ['16:00','신치토세공항 도착 · 입국','','',[['pop','entry','입국심사 QR']],['비행기에서 내려 **입국심사(Immigration)** 표지판을 따라가요','**여권**과 **QR**을 보여 줘요 (5명 각자)','**짐 찾기**: 전광판에서 RF356 수취대 번호를 확인해요','**세관(Customs)**을 지나요. 화면 안내에 따라 QR을 보여 줘요','출구로 나오면 도착로비예요']],
     ['17:15','공항에서 준비하기','','',null,['**ATM**(7-Eleven)에서 엔화를 뽑아요','eSIM이나 로밍을 켜고 구글 지도가 되는지 확인해요','**장갑, 모자, 목도리**를 꺼내 입어요 (밖은 영하예요)']],
@@ -504,7 +520,7 @@ window.TRIP={
     ['09:45','공항 도착 · 면세 수속 · 체크인','에어로케이 카운터는 국제선 터미널 3층','',[['pop','flight','항공 정보']],['면세로 산 물건이 있으면 **짐을 부치기 전에** 출발 로비의 **면세 수속 단말기**를 먼저 거쳐요 (준비 탭 · 면세 받는 법)','**국제선 터미널 3층** 에어로케이 카운터로 가요 (09:00부터 열려요)','체크인하고 **짐을 부쳐요** (수하물 20kg)']],
     ['10:15','출국심사 · 기념품','','',null,['**보안검색**과 **출국심사**를 받아요 (출발 1시간 전까지 끝내요)','국제선 터미널 **쇼핑 거리**에서 기념품을 사요 (로이스 초콜릿, 시로이 코이비토 등)','남은 동전은 **공항에서 다 써요**']],
     ['11:30','삿포로 → 청주 출발 (RF351)','14:45 도착 · 비행 약 3시간 15분','k'],
-    ['14:45','청주공항 도착','집으로']
+    ['14:45','청주공항 도착 · 차 찾기','주차 대행에 연락하고 차를 받아요','',[['pop','park','주차 정보']],['입국하면 **주차 대행 문의 전화**로 연락해 출차를 알려요','**차 상태를 꼭 확인**하고 받아요','출차가 늦어지면 **회차료 1만원**이 추가될 수 있어요','**카드**로 결제해요 (예상 48,000원, 부가세 별도)']]
    ]]
   ],
   kw:[
@@ -688,7 +704,7 @@ window.TALK={
   function b64(x){var s=atob(x),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
   function fill(){
     if(!window.docsGet) return;
-    window.docsGet('info2').then(function(b){
+    window.docsGet('info3').then(function(b){
       if(!b) return;
       return new Response(b).text().then(function(t){
         var o=JSON.parse(t);
@@ -713,8 +729,8 @@ window.TALK={
       return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){
         return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
       }).then(function(key){
-        return Promise.all(ks.concat('info2').map(function(k){var p=j.items[k].split('.');
-          return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p[0])},key,b64(p[1])).then(function(buf){return window.docsPut(k,new Blob([buf],{type:k==='info2'?'application/json':'image/png'}))});
+        return Promise.all(ks.concat('info3').map(function(k){var p=j.items[k].split('.');
+          return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p[0])},key,b64(p[1])).then(function(buf){return window.docsPut(k,new Blob([buf],{type:k==='info3'?'application/json':'image/png'}))});
         }));
       });
     }).then(function(){msg.textContent='열렸어요';window.docsRefresh();fill();setTimeout(hideLocks,800)})
