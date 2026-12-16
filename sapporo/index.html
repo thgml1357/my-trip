@@ -243,6 +243,37 @@ details.more2{margin:4px 0 0}details.more2>summary{list-style:none;cursor:pointe
 .addrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border:0;border-radius:14px;background:var(--soft);color:inherit}
 .addrow .act{flex:none;height:44px}
 .chkreset{margin-top:10px;width:100%;justify-content:center;background:var(--soft);color:var(--sub)}
+
+/* 일정 카드: 시간 | 제목·태그·설명 | 버튼 */
+.sched .r{display:grid;grid-template-columns:50px minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:start;padding:15px 0;border-top:1px solid var(--line);border-left:0}
+.sched .r:first-child{border-top:0}
+.sched .r.hasra{grid-template-columns:50px minmax(0,1fr) auto;align-items:start}
+.sched .r>.tm,.sched .r.hasra>.tm{grid-row:1;grid-column:1;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--sub);letter-spacing:-.03em;padding-top:2px;line-height:1.4}
+.sched .r>.tx,.sched .r.hasra>.tx{grid-row:1;grid-column:2/-1;font-size:17px;font-weight:700;line-height:1.4;color:var(--ink)}
+.sched .r.hasra>.tx{grid-column:2}
+.sched .r>.ra,.sched .r.hasra>.ra{grid-row:1;grid-column:3;display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px;margin:0;align-self:start}
+.sched .r .ra .act{height:34px;padding:0 12px;font-size:14px;white-space:nowrap;flex:none}
+.sched .r .tx small{display:block;font-weight:400;font-size:14px;color:var(--sub);margin-top:4px;line-height:1.45}
+.sched .r.mv .tx{font-size:17px;color:var(--ink)}
+.sched .r.mv .tx small,.sched .r.key .tx small{color:var(--sub);opacity:1}
+.sched .r.warn .tx small{color:var(--accent)}
+.sched .r.key{background:var(--brand-soft);border-radius:16px;padding:15px 12px;margin:2px -12px;border-top-color:transparent}
+.sched .r.key+.r{border-top-color:transparent}
+.sched .r.key .tm{color:var(--brand)}
+.sched .r>.stp,.sched .r.hasra>.stp{grid-row:2;grid-column:2/-1;margin:2px 0 0}
+.chip{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;margin-left:8px;border-radius:8px;background:var(--brand-soft);color:var(--brand);vertical-align:2px;white-space:nowrap}
+.sched .r.key .chip{background:var(--card)}
+.chip.ok{background:#e4f5ea;color:#1f7a3d}
+.stp li{font-size:15px;padding-left:32px;margin:8px 0}
+.stp li::before{width:23px;height:23px;font-size:13px}
+.sched .r>.sb{grid-row:2;grid-column:2/-1;font-size:14px;color:var(--sub);line-height:1.45;white-space:pre-line;margin-top:-2px}
+.sched .r.warn>.sb{color:var(--accent)}
+.sched .r>.stp,.sched .r.hasra>.stp{grid-row:3}
+.sched .r.ra2>.ra{grid-column:2/-1}
+.sched .r.ra2>.tx{grid-row:2;grid-column:2/-1}
+.sched .r.ra2>.sb{grid-row:3}
+.sched .r.ra2>.stp{grid-row:4}
+.sched .r.ra2>.tm{align-self:center;padding-top:0}
 </style>
 </head>
 <body>
@@ -491,11 +522,11 @@ window.TRIP={
    ],['MEGAドン・キホーテ 札幌本店']],
    ['Day 2 · 12/25 (금)',[
     ['11:00','오쿠시바쇼텐 · 아점','奥芝商店 수프카레 · 줄이 길 수 있어요','',[['map','奥芝商店 札幌 スープカレー']],['**오쿠시바쇼텐(奥芝商店)** 수프카레로 아점을 먹어요','**지점이 여러 곳**이에요. 지도에서 **숙소와 가까운 지점**인지 확인하고 가요','5명이 같이 앉을 수 있는지 **먼저 물어봐요** (영업 시간도 지도에서 확인해요)','매운 정도를 골라요']],
-    ['12:00','삿포로역 쇼핑','스텔라플레이스 · 실내','',[['map','札幌ステラプレイス']],['**13:00 전에는** 끝내요 (열차 시간이 있어요)']],
+    ['12:00','삿포로역 쇼핑','스텔라플레이스 · 실내','',[['map','札幌ステラプレイス']],['**13:00 전에는** 끝내요 (열차 시간이 있어요)'],'실내'],
     ['13:10','공장으로 이동','JR 구간쾌속 에어포트 · 약 45분 · 1인 1,130엔','m',[['route','札幌駅','長都駅']],['**신치토세공항·치토세 방면** 구간쾌속 에어포트를 타요','**나가쓰역(長都)**에서 내려요 (카드를 대고 나가요)','역에서 공장까지 **걸어서 13~15분**이에요','추우면 **택시 2대**로 가요 (약 5분, 1,440~1,700엔)','**14:20까지** 접수처에 도착해요']],
-    ['14:30','키린 맥주 공장','예약 완료 · 5명 · 5,000엔 결제 완료 · 90분','k',[['map','キリンビール北海道千歳工場']],['**접수처**에서 예약 이름을 말해요 (예약 ID **108611**)','**一番搾り おいしさ実感ツアー** · 시음 **3잔**이에요','변경·취소는 **시작 30분 전까지** 무료예요']],
+    ['14:30','키린 맥주 공장','예약 완료 · 5명 · 5,000엔 결제 완료 · 90분','k',[['map','キリンビール北海道千歳工場']],['**접수처**에서 예약 이름을 말해요 (예약 ID **108611**)','**一番搾り おいしさ実感ツアー** · 시음 **3잔**이에요','변경·취소는 **시작 30분 전까지** 무료예요'],['예약완료','ok']],
     ['16:00','삿포로역 복귀','JR 약 45분','m',[['route','長都駅','札幌駅']]],
-    ['17:00','유니클로','삿포로역 근처','',[['map','ユニクロ 札幌']]],
+    ['17:00','유니클로','삿포로역 근처','',[['map','ユニクロ 札幌']],null,'실내'],
     ['19:00','저녁','예약한 식당 · 이름과 시간은 예약 확인서를 보세요','',null],
     ['20:00','어묵탕 · 사케','가볍게 한잔','',[['map','おでん 札幌']]],
     ['21:30','숙소 복귀','지하철 오도리역 + 도보 6분','m',[['route','札幌駅','43.0575838,141.3475212']]],

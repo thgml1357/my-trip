@@ -48,10 +48,16 @@ try{ if(T.trip) localStorage.setItem('trip-last',T.trip); }catch(e){} /* 다음�
     return '<button class="act" type="button" data-pop="'+x[1]+'">'+e(x[2])+'</button>';
   }
   function side(){return true} /* 버튼은 항상 오른쪽 */
+  function chip(i){
+    if(!T.flat) return '';
+    var t=i[6]||(i[3]==='m'?'이동':''); if(!t) return '';
+    var c=''; if(t instanceof Array){c=t[1]; t=t[0]}
+    return '<em class="chip'+(c?' '+c:'')+'">'+e(t)+'</em>';
+  }
   function rows(d){
     return '<div class="sched">'+d[1].map(function(i){
       var a=i[4]||[], sd=a.filter(side), un=a.filter(function(x){return !side(x)});
-      return '<div class="r'+(i[3]==='k'?' key':i[3]==='w'?' warn':i[3]==='m'?' mv':'')+(sd.length?' hasra':'')+'"><span class="tm">'+e(i[0])+'</span><span class="tx">'+e(i[1])+(i[2]?'<small>'+e(i[2])+'</small>':'')+(un.length?'<span class="acts">'+un.map(act).join('')+'</span>':'')+'</span>'+(sd.length?'<span class="ra">'+sd.map(act).join('')+'</span>':'')+(i[5]?'<ol class="stp">'+i[5].map(function(t){return '<li>'+e(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>'}).join('')+'</ol>':'')+'</div>';
+      return '<div class="r'+(i[3]==='k'?' key':i[3]==='w'?' warn':i[3]==='m'?' mv':'')+(sd.length?' hasra':'')+(sd.length>1?' ra2':'')+'"><span class="tm">'+e(i[0])+'</span><span class="tx">'+e(i[1])+chip(i)+(i[2]&&!T.flat?'<small>'+e(i[2])+'</small>':'')+(un.length?'<span class="acts">'+un.map(act).join('')+'</span>':'')+'</span>'+(sd.length?'<span class="ra">'+sd.map(act).join('')+'</span>':'')+(i[2]&&T.flat?'<span class="sb">'+e(i[2])+'</span>':'')+(i[5]?'<ol class="stp">'+i[5].map(function(t){return '<li>'+e(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</li>'}).join('')+'</ol>':'')+'</div>';
     }).join('')+'</div>';
   }
   function render(h,open){
