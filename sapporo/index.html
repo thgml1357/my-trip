@@ -274,6 +274,9 @@ details.more2{margin:4px 0 0}details.more2>summary{list-style:none;cursor:pointe
 .sched .r.ra2>.sb{grid-row:3}
 .sched .r.ra2>.stp{grid-row:4}
 .sched .r.ra2>.tm{align-self:center;padding-top:0}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.seats span{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:15px;color:var(--sub)}
+.seats b{font:700 16px ui-monospace,Menlo,monospace;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -447,23 +450,12 @@ details.more2{margin:4px 0 0}details.more2>summary{list-style:none;cursor:pointe
 
 <div class="pop" id="pop" role="dialog" aria-modal="true"><div class="pbox"><div id="pbody"></div><button class="pri" id="pclose" type="button">닫기</button></div></div>
 <template id="pop-flight"><h3>항공 정보</h3>
-<div class="fl"><p class="fh">가는 편 · 12/24 (목) · 에어로케이 RF356</p>
-<div class="fr"><span>청주 (CJJ) 출발</span><b>13:30</b></div>
-<div class="fr"><span>삿포로 신치토세 (CTS) 도착</span><b>16:00</b></div>
-<p class="fs">비행 약 2시간 30분 · 청주공항에 <b>11:30</b>까지 도착하세요 (출발 2시간 전)</p>
-<div class="fr"><span>수하물</span><b>15kg</b></div>
-<div class="fr"><span>좌석 · 전소희</span><b>15F</b></div>
-<div class="fr"><span>좌석 · 박지현</span><b>16F</b></div>
-<div class="fr"><span>좌석 · 전형준</span><b>15D</b></div>
-<div class="fr"><span>좌석 · 홍요한</span><b>15E</b></div>
-<div class="fr"><span>좌석 · 전상운</span><b>16E</b></div></div>
-<div class="fl"><p class="fh">오는 편 · 12/27 (일) · 에어로케이 RF351</p>
-<div class="fr"><span>삿포로 신치토세 (CTS) 출발</span><b>11:30</b></div>
-<div class="fr"><span>청주 (CJJ) 도착</span><b>14:45</b></div>
-<p class="fs">비행 약 3시간 15분 · 신치토세공항 <b>국제선 터미널 3층</b> 에어로케이 카운터에 <b>09:00</b>까지 도착하세요 (체크인은 출발 2시간 30분 전부터)</p>
-<div class="fr"><span>수하물</span><b>20kg</b></div>
-<div class="fr"><span>좌석 · 전소희</span><b>17F</b></div>
-<div class="fr"><span>좌석 · 박지현</span><b>18F</b></div></div>
+<div class="card ft"><div class="ftop"><span class="tag">RF356</span><span>12/24 (목) · 수하물 15kg</span></div><div class="froute"><div class="fp"><b>CJJ 13:30</b><small>청주 출발</small></div><div class="fm">→ 2h 30m →</div><div class="fp r"><b>CTS 16:00</b><small>삿포로 도착</small></div></div>
+<div class="seats"><span>소희<b>15F</b></span><span>지현<b>16F</b></span><span>형준<b>15D</b></span><span>요한<b>15E</b></span><span>상운<b>16E</b></span></div>
+<p class="fnote">청주공항 <b>11:30</b>까지 도착 (출발 2시간 전)</p></div>
+<div class="card ft"><div class="ftop"><span class="tag">RF351</span><span>12/27 (일) · 수하물 20kg</span></div><div class="froute"><div class="fp"><b>CTS 11:30</b><small>삿포로 출발</small></div><div class="fm">→ 3h 15m →</div><div class="fp r"><b>CJJ 14:45</b><small>청주 도착</small></div></div>
+<div class="seats"><span>소희<b>17F</b></span><span>지현<b>18F</b></span></div>
+<p class="fnote">국제선 터미널 <b>3층</b> 에어로케이 카운터에 <b>09:00</b>까지 도착 (일본 출발편은 온라인 체크인이 안 돼요)</p></div>
 <p class="fs">한국과 일본은 시차가 없어요. 인원은 성인 5명이에요.</p>
 <div class="docs"><div class="docslot" data-doc="ticket" data-label="항공권 · 탑승권"></div></div></template>
 <template id="pop-hotel"><h3>숙소 정보</h3>
